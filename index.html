@@ -3669,6 +3669,8 @@ img, svg, video { max-width: 100%; }
   }
   const starText = n => '<span class="stars" style="--sc:' + STAR_COLOR[n] + '" aria-label="' + n + '성">' + '★'.repeat(n) + '<s>' + '★'.repeat(5 - n) + '</s></span>';
 
+  // 숨김 게임: 라운지·게임 탭·관리자 메뉴에서 뺌 (게임 설정 데이터는 그대로 둠)
+  const HIDDEN_GAMES = ['runner', 'cannon', 'archery', 'race', 'wheel', 'hop'];
   const zones = [
     { id: 'all', name: '전체' },
     { id: 'coin', name: '동전존', cost: 100, color: 'var(--t-coin)' },
@@ -10276,7 +10278,7 @@ img, svg, video { max-width: 100%; }
 
   function renderCompare() {
     const s = draft.settings, T = target();
-    const rows = draft.machines.map(m => {
+    const rows = draft.machines.filter(m => !HIDDEN_GAMES.includes(m.mode)).map(m => {
       const e = econ(m, s), st = mSt(m, e);
       return '<tr style="--c:' + zoneOf(m.zone).color + '">' +
         '<td><span class="mname"><i></i>' + m.name + '</span></td>' +
@@ -10507,7 +10509,7 @@ img, svg, video { max-width: 100%; }
     return false;
   }
   // ----- 관리자 좌측 메뉴: 기능별로 한 화면씩 -----
-  const AD_PAGES = ['overview', 'machines', 'puzzle', 'runner', 'cannon', 'archery', 'slot', 'gslot', 'race', 'fish', 'wheel', 'pirate', 'bomb', 'derby', 'sling', 'hop'];
+  const AD_PAGES = ['overview', 'machines', 'puzzle', 'runner', 'cannon', 'archery', 'slot', 'gslot', 'race', 'fish', 'wheel', 'pirate', 'bomb', 'derby', 'sling', 'hop'].filter(p => !HIDDEN_GAMES.includes(p));
   let adPage = (() => { try { const v = localStorage.getItem('tooneland-ad-page'); return AD_PAGES.includes(v) ? v : 'overview'; } catch (e) { return 'overview'; } })();
   function adGo(page, keepScroll) {
     if (!AD_PAGES.includes(page)) page = 'overview';
@@ -10527,6 +10529,7 @@ img, svg, video { max-width: 100%; }
     document.querySelectorAll('#ad-gnb [data-addot]').forEach(d => { d.className = 'gnb-dot' + (map[d.dataset.addot] ? ' ' + map[d.dataset.addot] : ''); });
   }
   document.getElementById('ad-gnb').addEventListener('click', e => { const b = e.target.closest('[data-adpage]'); if (b) adGo(b.dataset.adpage); });
+  document.querySelectorAll('#ad-gnb [data-adpage]').forEach(b => { if (HIDDEN_GAMES.includes(b.dataset.adpage)) { b.hidden = true; b.style.display = 'none'; } });
   // ----- 깡통 사격 관리: 1발 금액·탄 수·예산 기준 명중 수 + 캔 3종의 등장 비율·상품 보상표 -----
   // RTP = (캔을 맞혔을 때 기대 환원 중 가장 큰 값) × 예산 기준 명중 수 ÷ 탄 수. 캔끼리 기대 환원은 같게(손님이 어떤 캔을 골라 쏴도 같게)
   const arDraft = () => draft.machines.find(m => m.mode === 'archery');
@@ -11398,7 +11401,7 @@ img, svg, video { max-width: 100%; }
     { id: 'hop', name: '냥이 징검다리', sub: '좌우로 징검다리', ic: '#7C8CF8', fc: '#4B4FB8', badge: 'N', desc: '자동으로 건너는 냥이를 좌우로 움직여 체크포인트마다 팝콘 상자!' }
   ];
   // 숨김 게임: 라운지·게임 탭·오늘의 추천에서 빼고, 주소로 들어와도 라운지로 돌려보냄 (관리자 설정은 그대로)
-  const LG_HIDDEN = ['runner', 'cannon', 'archery', 'race', 'wheel', 'hop'];
+  const LG_HIDDEN = HIDDEN_GAMES;
   const LG_SHOWN = LG_GAMES.filter(a => !LG_HIDDEN.includes(a.id));
   const LG_DOCK = [
     { id: 'hall', name: '명예의 전당', ic: '#E67700' },
