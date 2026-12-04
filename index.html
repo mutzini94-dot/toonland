@@ -11397,11 +11397,14 @@ img, svg, video { max-width: 100%; }
     { id: 'sling', name: '박 터뜨리기', sub: '냥이 새총', ic: '#2F9E44', fc: '#1B6E2D', badge: 'N', desc: '새총으로 냥이를 날려 박을 맞히면 팝콘이 펑!' },
     { id: 'hop', name: '냥이 징검다리', sub: '좌우로 징검다리', ic: '#7C8CF8', fc: '#4B4FB8', badge: 'N', desc: '자동으로 건너는 냥이를 좌우로 움직여 체크포인트마다 팝콘 상자!' }
   ];
+  // 숨김 게임: 라운지·게임 탭·오늘의 추천에서 빼고, 주소로 들어와도 라운지로 돌려보냄 (관리자 설정은 그대로)
+  const LG_HIDDEN = ['runner', 'cannon', 'archery', 'race', 'wheel', 'hop'];
+  const LG_SHOWN = LG_GAMES.filter(a => !LG_HIDDEN.includes(a.id));
   const LG_DOCK = [
     { id: 'hall', name: '명예의 전당', ic: '#E67700' },
     { id: 'admin', name: '관리자', ic: '#495057' }
   ];
-  const lgPick = () => { const d = new Date(), day = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5); return LG_GAMES[day % LG_GAMES.length]; };
+  const lgPick = () => { const d = new Date(), day = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5); return LG_SHOWN[day % LG_SHOWN.length]; };
   const lgApp = (a, cls) => '<button class="lg-app' + (cls ? ' ' + cls : '') + '" type="button" data-lg-go="' + a.id + '" style="--ic:' + a.ic + '" aria-label="' + a.name + (a.badge ? ', 새 게임' : '') + '">' +
     (a.badge ? '<span class="lg-badge" aria-hidden="true">' + a.badge + '</span>' : '') + '<span class="lg-icon">' + LG_ART[a.id] + '</span><span class="lg-label">' + a.name + (a.sub ? '<small>' + a.sub + '</small>' : '') + '</span></button>';
   function buildLounge() {
@@ -11409,7 +11412,7 @@ img, svg, video { max-width: 100%; }
     $('lounge').innerHTML =
       '<div class="lg-wall">' +
         '<nav class="lg-menu" aria-label="바로가기">' + LG_DOCK.map(a => '<button class="lg-mbtn" type="button" data-lg-go="' + a.id + '"><span class="lg-mic">' + LG_ART[a.id] + '</span>' + a.name + '</button>').join('') + '</nav>' +
-        '<div class="lg-grid" role="group" aria-label="게임">' + LG_GAMES.map(a => lgApp(a)).join('') + '</div>' +
+        '<div class="lg-grid" role="group" aria-label="게임">' + LG_SHOWN.map(a => lgApp(a)).join('') + '</div>' +
         '<div class="lg-widgets">' +
           '<button class="lg-widget lg-feature" type="button" data-lg-go="' + f.id + '" style="--fc:' + f.fc + '"><span class="lg-f-art">' + LG_ART[f.id].replace('<svg viewBox', '<svg preserveAspectRatio="xMidYMid slice" viewBox').replace(/id="(lg\w+)"/g, 'id="$1f"').replace(/url\(#(lg\w+)\)/g, 'url(#$1f)') + '</span>' +
             '<span class="lg-f-body"><span class="lg-wh">오늘의 추천 게임</span><span class="lg-f-name">' + f.name + '</span><span class="lg-f-desc">' + f.desc + '</span><span class="lg-f-go">지금 하기 ›</span></span></button>' +
@@ -11442,12 +11445,14 @@ img, svg, video { max-width: 100%; }
   buildLounge();
   // 게임 탭도 라운지 아이콘으로
   document.querySelectorAll('.game-tabs [data-gtab]').forEach(b => {
+    if (LG_HIDDEN.includes(b.dataset.gtab)) { b.hidden = true; b.style.display = 'none'; return; }
     const g = LG_GAMES.find(x => x.id === b.dataset.gtab); if (!g) return;
     b.classList.add('has-ic');
     b.innerHTML = '<span class="gt-ic"><span class="gt-art">' + LG_ART[g.id].replace(/id="(lg\w+)"/g, 'id="$1t"').replace(/url\(#(lg\w+)\)/g, 'url(#$1t)') + '</span>' + (g.badge ? '<i class="gt-n" aria-label="새 게임">N</i>' : '') + '</span>' + g.name;
   });
 
   function route() {
+    if (LG_HIDDEN.includes(location.hash.slice(1))) history.replaceState(null, '', '#');
     const admin = location.hash === '#admin', shop = false;
     const lounge = !admin && !shop && ['', '#', '#lounge', '#home'].includes(location.hash);
     if (AR.active && location.hash !== '#archery') { history.replaceState(null, '', '#archery'); toast('', '사격이 끝난 뒤에 이동할 수 있어요.', true); return; }
