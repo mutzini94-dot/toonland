@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
 <style>
-/* Layout: 밤의 오락실 바닥 위에 베팅 금액 순으로 가챠 머신이 줄지어 선 게임 화면. 오른쪽(모바일은 아래)에 당첨 피드와 보관함. */
+/* Layout: 밤의 오락실 바닥 위에 입장료 순으로 가챠 머신이 줄지어 선 게임 화면. 오른쪽(모바일은 아래)에 당첨 피드와 보관함. */
 /* 투네이션 디자인 토큰 (toonation-design.md 기준): Pretendard, #212529 텍스트, #DEE5EC 라인, #519CFF 프라이머리, 다크 #141619 */
 :root {
   --floor: #FFFFFF;
@@ -3187,7 +3187,7 @@ img, svg, video { max-width: 100%; }
   <p class="ad-invalid" id="ad-invalid" hidden></p>
 
   <div class="ad-layout">
-  <nav class="ad-gnb" id="ad-gnb" aria-label="관리자 메뉴"><div class="gnb-group"><span class="gnb-title">운영</span><button type="button" class="gnb-item" data-adpage="overview"><span class="gnb-dot" data-addot="overview"></span><span class="gnb-text"><b>대시보드</b><small>예산·목표 RTP·머신별 RTP</small></span></button></div><div class="gnb-group"><span class="gnb-title">게임</span><button type="button" class="gnb-item" data-adpage="machines"><span class="gnb-dot" data-addot="machines"></span><span class="gnb-text"><b>가챠 머신</b><small>상품·확률 편집</small></span></button><button type="button" class="gnb-item" data-adpage="puzzle"><span class="gnb-dot" data-addot="puzzle"></span><span class="gnb-text"><b>직소 퍼즐</b><small>상품·카드 가격</small></span></button><button type="button" class="gnb-item" data-adpage="runner"><span class="gnb-dot" data-addot="runner"></span><span class="gnb-text"><b>냥치 런</b><small>문 단계 점수</small></span></button><button type="button" class="gnb-item" data-adpage="cannon"><span class="gnb-dot" data-addot="cannon"></span><span class="gnb-text"><b>팝콘 대포</b><small>등급별 확률표</small></span></button><button type="button" class="gnb-item" data-adpage="archery"><span class="gnb-dot" data-addot="archery"></span><span class="gnb-text"><b>깡통 사격</b><small>캔별 상품 보상표</small></span></button><button type="button" class="gnb-item" data-adpage="slot"><span class="gnb-dot" data-addot="slot"></span><span class="gnb-text"><b>캐릭터 슬롯</b><small>캐릭터별 비중·배수</small></span></button><button type="button" class="gnb-item" data-adpage="gslot"><span class="gnb-dot" data-addot="gslot"></span><span class="gnb-text"><b>상품 슬롯</b><small>상품별 비중·준비 수량</small></span></button><button type="button" class="gnb-item" data-adpage="race"><span class="gnb-dot" data-addot="race"></span><span class="gnb-text"><b>냥냥 레이스</b><small>우승 비중·배당</small></span></button><button type="button" class="gnb-item" data-adpage="fish"><span class="gnb-dot" data-addot="fish"></span><span class="gnb-text"><b>냥 낚시터</b><small>입장권·물고기 확률표</small></span></button><button type="button" class="gnb-item" data-adpage="wheel"><span class="gnb-dot" data-addot="wheel"></span><span class="gnb-text"><b>럭키 룰렛</b><small>그림별 비중·배수</small></span></button><button type="button" class="gnb-item" data-adpage="pirate"><span class="gnb-dot" data-addot="pirate"></span><span class="gnb-text"><b>해적 통 룰렛</b><small>구멍·해적·칼 수·RTP</small></span></button><button type="button" class="gnb-item" data-adpage="bomb"><span class="gnb-dot" data-addot="bomb"></span><span class="gnb-text"><b>폭탄 해체반</b><small>선 개수·시간·배수</small></span></button><button type="button" class="gnb-item" data-adpage="derby"><span class="gnb-dot" data-addot="derby"></span><span class="gnb-text"><b>냥냥 더비·카트</b><small>우승 비중·배당·RTP</small></span></button><button type="button" class="gnb-item" data-adpage="sling"><span class="gnb-dot" data-addot="sling"></span><span class="gnb-text"><b>박 터뜨리기</b><small>팝콘 보상표·RTP</small></span></button><button type="button" class="gnb-item" data-adpage="hop"><span class="gnb-dot" data-addot="hop"></span><span class="gnb-text"><b>냥이 징검다리</b><small>상자 보상표·RTP</small></span></button></div></nav>
+  <nav class="ad-gnb" id="ad-gnb" aria-label="관리자 메뉴"><div class="gnb-group"><span class="gnb-title">운영</span><button type="button" class="gnb-item" data-adpage="overview"><span class="gnb-dot" data-addot="overview"></span><span class="gnb-text"><b>대시보드</b><small>예산·목표 RTP·머신별 RTP</small></span></button></div><div class="gnb-group"><span class="gnb-title">게임</span><button type="button" class="gnb-item" data-adpage="machines"><span class="gnb-dot" data-addot="machines"></span><span class="gnb-text"><b>가챠 머신</b><small>상품·확률 편집</small></span></button><button type="button" class="gnb-item" data-adpage="puzzle"><span class="gnb-dot" data-addot="puzzle"></span><span class="gnb-text"><b>직소 퍼즐</b><small>상품·카드 가격</small></span></button><button type="button" class="gnb-item" data-adpage="runner"><span class="gnb-dot" data-addot="runner"></span><span class="gnb-text"><b>냥치 런</b><small>문 단계 점수</small></span></button><button type="button" class="gnb-item" data-adpage="cannon"><span class="gnb-dot" data-addot="cannon"></span><span class="gnb-text"><b>팝콘 대포</b><small>등급별 확률표</small></span></button><button type="button" class="gnb-item" data-adpage="archery"><span class="gnb-dot" data-addot="archery"></span><span class="gnb-text"><b>깡통 사격</b><small>캔별 상품 보상표</small></span></button><button type="button" class="gnb-item" data-adpage="slot"><span class="gnb-dot" data-addot="slot"></span><span class="gnb-text"><b>캐릭터 슬롯</b><small>캐릭터별 비중·배수</small></span></button><button type="button" class="gnb-item" data-adpage="gslot"><span class="gnb-dot" data-addot="gslot"></span><span class="gnb-text"><b>상품 슬롯</b><small>상품별 비중·준비 수량</small></span></button><button type="button" class="gnb-item" data-adpage="race"><span class="gnb-dot" data-addot="race"></span><span class="gnb-text"><b>냥냥 레이스</b><small>우승 비중·보상 배수</small></span></button><button type="button" class="gnb-item" data-adpage="fish"><span class="gnb-dot" data-addot="fish"></span><span class="gnb-text"><b>냥 낚시터</b><small>입장권·물고기 확률표</small></span></button><button type="button" class="gnb-item" data-adpage="wheel"><span class="gnb-dot" data-addot="wheel"></span><span class="gnb-text"><b>럭키 룰렛</b><small>그림별 비중·배수</small></span></button><button type="button" class="gnb-item" data-adpage="pirate"><span class="gnb-dot" data-addot="pirate"></span><span class="gnb-text"><b>해적 통 룰렛</b><small>구멍·해적·칼 수·RTP</small></span></button><button type="button" class="gnb-item" data-adpage="bomb"><span class="gnb-dot" data-addot="bomb"></span><span class="gnb-text"><b>폭탄 해체반</b><small>선 개수·시간·배수</small></span></button><button type="button" class="gnb-item" data-adpage="derby"><span class="gnb-dot" data-addot="derby"></span><span class="gnb-text"><b>냥냥 더비·카트</b><small>우승 비중·보상 배수·RTP</small></span></button><button type="button" class="gnb-item" data-adpage="sling"><span class="gnb-dot" data-addot="sling"></span><span class="gnb-text"><b>박 터뜨리기</b><small>팝콘 보상표·RTP</small></span></button><button type="button" class="gnb-item" data-adpage="hop"><span class="gnb-dot" data-addot="hop"></span><span class="gnb-text"><b>냥이 징검다리</b><small>상자 보상표·RTP</small></span></button></div></nav>
   <div class="ad-main">
   <div class="ad-page" data-page="overview">
 
@@ -3251,7 +3251,7 @@ img, svg, video { max-width: 100%; }
   <div class="ad-page" data-page="race" hidden>
   <div class="panel ad-block" id="rc-admin">
     <h2>냥냥 레이스 관리 <span class="tag" id="rc-sum"></span></h2>
-    <p class="hub-note">순위는 출발 순간 <b>우승 비중</b>으로 정해져요(1위부터 차례로 뽑아서, 1등 확률 = 비중 비율). 3위 안 확률은 이 방식으로 계산해요. 맞히면 <b>건 강냉이 × 배당</b>을 줘요. 손님이 가장 유리한 선택만 해도 목표를 넘지 않도록 <b>최대 RTP</b>(10가지 선택 중 가장 큰 값)로 상태를 봐요. 배당은 직접 정해요(자동 맞추기는 없어요).</p>
+    <p class="hub-note">순위는 출발 순간 <b>우승 비중</b>으로 정해져요(1위부터 차례로 뽑아서, 1등 확률 = 비중 비율). 3위 안 확률은 이 방식으로 계산해요. 맞히면 <b>참가비 × 보상 배수</b>를 줘요. 손님이 가장 유리한 선택만 해도 목표를 넘지 않도록 <b>최대 RTP</b>(10가지 선택 중 가장 큰 값)로 상태를 봐요. 보상 배수는 직접 정해요(자동 맞추기는 없어요).</p>
     <div class="fields" id="rc-fields"></div>
     <div class="table-wrap"><table class="ad-table" id="rc-t"></table></div>
     <div class="ed-foot"><div class="pa-calc" id="rc-calc"></div></div>
@@ -3297,7 +3297,7 @@ img, svg, video { max-width: 100%; }
   <div class="panel ad-block" id="dy-admin">
     <h2>냥냥 더비 · 냥냥 카트 관리 <span class="tag" id="dy-sum"></span></h2>
     <div class="dy-admsw" role="group" aria-label="편집할 게임"><button type="button" data-dyadm="turf" aria-pressed="true">냥냥 더비 <small>경마장</small></button><button type="button" data-dyadm="kart" aria-pressed="false">냥냥 카트 <small>카트 서킷</small></button></div>
-    <p class="hub-note">순위는 출발 순간 우승 비중대로 1착부터 차례로 뽑아요(1착 확률 = 비중 비율). 배당은 <b>목표 RTP ÷ 맞힐 확률</b>(0.1 단위 내림, 최소 ×1.0)로 자동 계산돼서, 손님이 어느 냥이·어느 베팅을 골라도 환원율이 목표 이하예요. 각질은 레이스 연출(초반·막판 속도)에만 쓰여요.</p>
+    <p class="hub-note">순위는 출발 순간 우승 비중대로 1착부터 차례로 뽑아요(1착 확률 = 비중 비율). 보상 배수는 <b>목표 RTP ÷ 맞힐 확률</b>(0.1 단위 내림, 최소 ×1.0)로 자동 계산돼서, 손님이 어느 냥이·어느 선택을 골라도 환원율이 목표 이하예요. 각질은 레이스 연출(초반·막판 속도)에만 쓰여요.</p>
     <div class="fields" id="dy-fields"></div>
     <div class="table-wrap"><table class="ad-table" id="dy-t"></table></div>
     <div class="ed-foot"><div class="pa-calc" id="dy-calc"></div></div>
@@ -3740,7 +3740,7 @@ img, svg, video { max-width: 100%; }
         items: [{ pid: 'cu1000', w: 36, qty: 234 }, { pid: 'chocosong', w: 20, qty: 40 }, { pid: 'monster', w: 13, qty: 11 }, { pid: 'compose', w: 9, qty: 4 }, { pid: 'sblatte', w: 7, qty: 2 }, { pid: 'twosome', w: 5, qty: 1 }, { pid: 'sbset', w: 3, qty: 1 }, { pid: 'chicken', w: 3, qty: 1 }, { pid: 'akg', w: 2, qty: 1 }, { pid: 'hanwoo', w: 2, qty: 1 }],
         prizes: [PZ('cu1000', 'CU 모바일 금액권 1천원', 1000, 4.6656, 234), PZ('chocosong', '오리온 초코송이', 1500, 0.8, 40), PZ('monster', '몬스터 에너지 울트라', 2000, 0.2197, 11), PZ('compose', '컴포즈커피 망고 음료', 3500, 0.0729, 4), PZ('sblatte', '스타벅스 카페 라떼', 5000, 0.0343, 2), PZ('twosome', '투썸 초콜릿 케이크', 6500, 0.0125, 1),
           PZ('sbset', '스타벅스 케이크 & 음료 2잔 세트', 22000, 0.0027, 1), PZ('chicken', '순살 치킨 + 콜라 세트', 22000, 0.0027, 1), PZ('akg', 'AKG K72 헤드폰', 69000, 0.0008, 1), PZ('hanwoo', '명품 한우 선물세트', 150000, 0.0008, 1)] },
-      // 냥냥 레이스: 캐릭터 5마리 경주. 1등 맞히기·3위 안 맞히기에 강냉이를 걸고 배당만큼 받는다. RTP = 맞힐 확률 × 배당 (최대값으로 관리)
+      // 냥냥 레이스: 캐릭터 5마리 경주. 1등 맞히기·3위 안 맞히기에 참가비를 내고 보상 배수만큼 받는다. RTP = 맞힐 확률 × 보상 배수 (최대값으로 관리)
       { id: 'race', zone: 'race', mode: 'race', name: '냥냥 레이스', cost: 100, maxBet: 1000, demand: 800000, top: '초록 공룡 1등 ×10.5',
         runners: [{ name: '주황 고양이', w: 35, win: 2.4, show: 1 }, { name: '갈색 강아지', w: 25, win: 3.4, show: 1.15 }, { name: '판다 고양이', w: 20, win: 4.2, show: 1.3 }, { name: '개구리', w: 12, win: 7, show: 1.85 }, { name: '초록 공룡', w: 8, win: 10.5, show: 2.65 }],
         prizes: [W('B', '주황 고양이 1등 ×2.4', 'kernel', 240, 0, 35), W('B', '갈색 강아지 1등 ×3.4', 'kernel', 340, 0, 25), W('A', '판다 고양이 1등 ×4.2', 'kernel', 420, 0, 20), W('A', '개구리 1등 ×7', 'kernel', 700, 0, 12), W('S', '초록 공룡 1등 ×10.5', 'kernel', 1050, 0, 8)] },
@@ -3762,21 +3762,21 @@ img, svg, video { max-width: 100%; }
       // 폭탄 해체반: 선 5개(해체 1·폭발 1·빈 선 3). 해체 선을 먼저 자르면 성공, 몇 번째에 해체했는지에 따라 배수. RTP = Σ P(j) × 배수(j)
       { id: 'bomb', zone: 'bomb', mode: 'bomb', name: '폭탄 해체반', cost: 50, demand: 600000, wires: 5, sec: 10, mults: [2, 1.6, 1.3, 1.1], top: '원샷 해체 ×2',
         prizes: [W('A', '1번째에 해체 ×2', 'kernel', 100, 0, 20), W('B', '2번째에 해체 ×1.6', 'kernel', 80, 0, 15), W('B', '3번째에 해체 ×1.3', 'kernel', 65, 0, 10), W('B', '4번째에 해체 ×1.1', 'kernel', 55, 0, 5)] },
-      // 냥냥 더비: 냥냥 레이스 캐릭터 5마리 3D 중계 경주. 우승 비중으로 순위를 정하고, 배당 = 목표 RTP ÷ 맞힐 확률(자동). 최대 RTP로 관리
+      // 냥냥 더비: 냥냥 레이스 캐릭터 5마리 3D 중계 경주. 우승 비중으로 순위를 정하고, 보상 배수 = 목표 RTP ÷ 맞힐 확률(자동). 최대 RTP로 관리
       { id: 'derby', zone: 'derby', mode: 'derby', name: '냥냥 더비', cost: 100, maxBet: 1000, demand: 800000, rtp: 85, top: '',
         runners: [{ name: '주황 고양이', style: 1, w: 35 }, { name: '갈색 강아지', style: 0, w: 25 }, { name: '판다 고양이', style: 2, w: 20 }, { name: '개구리', style: 3, w: 12 }, { name: '초록 공룡', style: 3, w: 8 }],
         prizes: [] },
-      // 냥냥 카트: 같은 냥이 5마리가 카트 서킷을 달린다(후면·드리프트·항공·정면 중계). 배당 = 목표 RTP ÷ 맞힐 확률
+      // 냥냥 카트: 같은 냥이 5마리가 카트 서킷을 달린다(후면·드리프트·항공·정면 중계). 보상 배수 = 목표 RTP ÷ 맞힐 확률
       { id: 'kart', zone: 'kart', mode: 'derby', stage: 'kart', name: '냥냥 카트', cost: 100, maxBet: 1000, demand: 800000, rtp: 85, top: '',
         runners: [{ name: '주황 고양이', style: 1, w: 35 }, { name: '갈색 강아지', style: 0, w: 25 }, { name: '판다 고양이', style: 2, w: 20 }, { name: '개구리', style: 3, w: 12 }, { name: '초록 공룡', style: 3, w: 8 }],
         prizes: [] },
       // 박 터뜨리기: 새총으로 냥이를 날려 매달린 박을 맞힌다. 한 판 무조건 3발, 맞힌 박마다 보상표대로 지급(최대 RTP = 3 × Σ확률×보상 ÷ 가격)
       { id: 'sling', zone: 'sling', mode: 'sling', name: '박 터뜨리기', cost: 50, shots: 3, sv: 3, goldP: 15, demand: 500000, top: '',
-        tiers: [{ name: '팝콘 한 줌', v: 6, p: 50, pg: 20 }, { name: '팝콘 한 봉', v: 11, p: 28, pg: 30 }, { name: '팝콘 한 통', v: 20, p: 15, pg: 30 }, { name: '황금 팝콘', v: 40, p: 5.5, pg: 15 }, { name: '대박 팝콘', v: 85, p: 1.5, pg: 5 }],
+        tiers: [{ name: '팝콘 한 줌', v: 6, p: 50, pg: 20 }, { name: '팝콘 한 봉', v: 11, p: 28, pg: 30 }, { name: '팝콘 한 통', v: 20, p: 15, pg: 30 }, { name: '황금 팝콘', v: 40, p: 5.5, pg: 15 }, { name: '왕 팝콘', v: 85, p: 1.5, pg: 5 }],
         prizes: [] },
       // 냥이 징검다리: 자동으로 건너고 좌우만 조작. 체크포인트마다·완주 때 팝콘 상자(최대 RTP = (체크포인트+1) × Σ확률×보상 ÷ 가격)
       { id: 'hop', zone: 'hop', mode: 'hop', name: '냥이 징검다리', cost: 100, forks: 5, hv: 2, demand: 600000, top: '',
-        tiers: [{ name: '팝콘 한 줌', v: 7, p: 50 }, { name: '팝콘 한 봉', v: 12, p: 28 }, { name: '팝콘 한 통', v: 22, p: 15 }, { name: '황금 팝콘', v: 45, p: 5.5 }, { name: '대박 팝콘', v: 95, p: 1.5 }], prizes: [] },
+        tiers: [{ name: '팝콘 한 줌', v: 7, p: 50 }, { name: '팝콘 한 봉', v: 12, p: 28 }, { name: '팝콘 한 통', v: 22, p: 15 }, { name: '황금 팝콘', v: 45, p: 5.5 }, { name: '왕 팝콘', v: 95, p: 1.5 }], prizes: [] },
       // 팝콘 대포: 게이지 등급(퍼펙트·좋아요·보통)별 확률표로 거리 구간 결정. 배수 공통, 등급별 RTP 동일(B 방식)
       { id: 'cannon', zone: 'cannon', mode: 'cannon', cv: 2, name: '팝콘 대포', cost: 100, demand: 800000, mults: [0.2, 0.5, 1, 2, 4, 10],
         probs: { perfect: [0, 0, 90.2, 7, 2, 0.8], good: [0, 0, 96, 3.5, 0.5, 0], normal: [45, 30, 10, 10, 4, 1] }, top: '800m 이상 ×10 · 강냉이 1,000개',
@@ -3855,7 +3855,7 @@ img, svg, video { max-width: 100%; }
   const WALLET_KEY = 'tooneland-wallet-v1';
   const WALLET = (() => { try { const w = JSON.parse(localStorage.getItem(WALLET_KEY)); if (w && typeof w.bal === 'number' && Array.isArray(w.log)) return w; } catch (e) { /* 저장소 없음 */ } return { bal: 12340, log: [{ t: Date.now(), d: 0, after: 12340, why: '시작 잔액 (목업)' }] }; })();
   let ledgerWhy = '', walletT = 0;
-  const GAME_WHY = { puzzle: ['직소 퍼즐 카드 뽑기', '직소 퍼즐 보상'], runner: ['냥치 런 입장', '냥치 런 점수 받기'], cannon: ['팝콘 대포 발사', '팝콘 대포 착지 보상'], slot: ['캐릭터 슬롯 돌리기', '캐릭터 슬롯 당첨'], gslot: ['상품 슬롯 돌리기', '상품 슬롯 당첨'], race: ['냥냥 레이스 응원', '냥냥 레이스 적중'], fish: ['냥 낚시터 입장', '냥 낚시터 조과'], wheel: ['럭키 룰렛 돌리기', '럭키 룰렛 당첨'], scratch: ['럭키 스크래치 구매', '럭키 스크래치 당첨'], pirate: ['해적 통 룰렛 입장', '해적 통 룰렛 보물 획득'], bomb: ['폭탄 해체반 입장', '폭탄 해체반 해체 성공'], derby: ['냥냥 더비 베팅', '냥냥 더비 적중'], kart: ['냥냥 카트 베팅', '냥냥 카트 적중'], sling: ['박 터뜨리기 시작', '박 터뜨리기 팝콘 보상'], hop: ['냥이 징검다리 시작', '냥이 징검다리 보상'], archery: ['깡통 사격 입장(탄 구매)', '깡통 사격 명중 상품'] };
+  const GAME_WHY = { puzzle: ['직소 퍼즐 카드 뽑기', '직소 퍼즐 보상'], runner: ['냥치 런 입장', '냥치 런 점수 받기'], cannon: ['팝콘 대포 발사', '팝콘 대포 착지 보상'], slot: ['캐릭터 슬롯 돌리기', '캐릭터 슬롯 당첨'], gslot: ['상품 슬롯 돌리기', '상품 슬롯 당첨'], race: ['냥냥 레이스 응원', '냥냥 레이스 적중'], fish: ['냥 낚시터 입장', '냥 낚시터 조과'], wheel: ['럭키 룰렛 돌리기', '럭키 룰렛 당첨'], scratch: ['럭키 스크래치 구매', '럭키 스크래치 당첨'], pirate: ['해적 통 룰렛 입장', '해적 통 룰렛 보물 획득'], bomb: ['폭탄 해체반 입장', '폭탄 해체반 해체 성공'], derby: ['냥냥 더비 참가비', '냥냥 더비 성공 보상'], kart: ['냥냥 카트 참가비', '냥냥 카트 적중'], sling: ['박 터뜨리기 시작', '박 터뜨리기 팝콘 보상'], hop: ['냥이 징검다리 시작', '냥이 징검다리 보상'], archery: ['깡통 사격 입장(탄 구매)', '깡통 사격 명중 상품'] };
   function ledgerReason(d) {
     if (ledgerWhy) return ledgerWhy;
     if (typeof current !== 'undefined' && current) return current.name + (d < 0 ? ' 뽑기' : ' 당첨');
@@ -3953,14 +3953,14 @@ img, svg, video { max-width: 100%; }
     const COPY = {
       hop: ['리듬 타고 냥이 징검다리', '냥이는 자동으로 징검다리를 건너요. ← → 로 돌이 있는 쪽으로 움직이고, ★ 체크포인트를 지날 때마다 팝콘 상자가 열려요! 처음엔 느리다가 중간부터 빨라져요.'],
       sling: ['냥이 새총으로 박 터뜨리기', '새총을 당겨 냥이를 날려 매달린 박을 맞혀 보세요. 한 판에 무조건 3번! 맞힌 박마다 팝콘(강냉이)이 쏟아져요.'],
-      kart: ['카트 서킷 냥냥 카트', '냥냥 레이스 친구들 5마리가 카트를 타고 서킷을 달려요. 응원할 선수를 골라 1착 또는 3착 안에 걸고, 드리프트·항공 중계·시상식까지 지켜보세요.'],
-      derby: ['3D 중계로 즐기는 냥냥 더비', '냥냥 레이스 친구들 5마리가 1600m를 달려요. 응원할 선수를 골라 1착 또는 3착 안에 걸고, 레일 옆·정면 카메라로 중계를 지켜보세요.'],
+      kart: ['카트 서킷 냥냥 카트', '냥냥 레이스 친구들 5마리가 카트를 타고 서킷을 달려요. 응원할 선수를 골라 1착 또는 3착 안을 맞히고, 드리프트·항공 중계·시상식까지 지켜보세요.'],
+      derby: ['3D 중계로 즐기는 냥냥 더비', '냥냥 레이스 친구들 5마리가 1600m를 달려요. 응원할 선수를 골라 1착 또는 3착 안을 맞히고, 레일 옆·정면 카메라로 중계를 지켜보세요.'],
       bomb: ['해체 선을 찾아 자르는 폭탄 해체반', '폭탄의 선 5개 중 해체 선은 단 하나! 폭발 선보다 먼저 해체 선을 자르면 성공이고, 빨리 해체할수록 보상이 커요.'],
-      pirate: ['칼을 꽂아 버티는 해적 통 룰렛', '통 구멍에 칼을 하나씩 꽂아요. 해적이 튀어나오지 않고 칼 5개를 모두 버티면 보물(입장료 × 배수)을 받아요.'],
+      pirate: ['칼을 꽂아 버티는 해적 통 룰렛', '통 구멍에 칼을 하나씩 꽂아요. 해적이 튀어나오지 않고 칼 5개를 모두 버티면 보물(성공 보상 강냉이)을 받아요.'],
       scratch: ['은박을 긁어 같은 그림 3개를 찾는 럭키 스크래치', '회차마다 정해진 장수만 발행하는 한정 복권이에요. 남은 복권과 상품 수량을 실시간으로 공개하고, 같은 그림 3개가 나오면 그 상품을 받아요.'],
       wheel: ['3겹 휠이 차례로 멈추는 럭키 룰렛', '안쪽 → 가운데 → 바깥 휠이 차례로 멈춰요. 위쪽 창에 같은 그림 3개가 모이면 그 그림의 배수만큼 강냉이를 받아요.'],
       fish: ['찌가 쑥 잠길 때 챔질하는 냥 낚시터', '낚싯대를 던지고 찌가 잠기는 순간 [챔질!]을 누르면 물고기를 낚아요. 물고기마다 배수만큼 강냉이를 받고, 처음 낚은 물고기는 도감에 올라가요.'],
-      race: ['캐릭터 5마리가 달리는 냥냥 레이스', '응원할 캐릭터를 고르고 1등 또는 3위 안을 맞히면 배당만큼 강냉이를 받아요. 우승 확률이 낮은 캐릭터일수록 배당이 커요.'],
+      race: ['캐릭터 5마리가 달리는 냥냥 레이스', '응원할 캐릭터를 고르고 1등 또는 3위 안을 맞히면 보상 배수만큼 강냉이를 받아요. 우승 확률이 낮은 캐릭터일수록 성공 보상이 커요.'],
       gslot: ['직소 퍼즐 상품을 3단으로 맞추는 상품 슬롯', '상품 그림을 위·가운데·아래로 나눈 릴 3개가 차례로 멈춰요. 세 칸이 모두 같은 상품이면 그 상품을 받아요. 비싼 상품일수록 드물게 나와요.'],
       slot: ['머리·몸통·다리를 한 캐릭터로 맞추는 캐릭터 슬롯', '릴 3개가 머리부터 차례로 멈춰요. 세 부분이 모두 같은 캐릭터면 그 캐릭터의 배수만큼 강냉이를 받아요. 드문 캐릭터일수록 배수가 커요.'],
       gacha: ['입장료가 높은 머신일수록 좋은 상품이 들어 있어요', '머신마다 캡슐 수가 정해져 있고, 남은 수량을 실시간으로 공개해요.'],
@@ -4214,7 +4214,7 @@ img, svg, video { max-width: 100%; }
     raf = parts.length ? requestAnimationFrame(tick) : 0;
   }
 
-  const CHEER = { S: '대박 당첨!', A: '좋은 상품 당첨!', B: '당첨!', C: '강냉이 획득' };
+  const CHEER = { S: '최고 등급 당첨!', A: '좋은 상품 당첨!', B: '당첨!', C: '강냉이 획득' };
   let tapResolve = null, skipped = false;
   function waitOrTap(ms) {
     return new Promise(r => {
@@ -5015,7 +5015,7 @@ img, svg, video { max-width: 100%; }
           '<div class="cn-msg" id="cn-msg"><div class="card">게이지가 <b style="color:#FF4D8D">퍼펙트</b>에 올 때 발사해 보세요!</div></div>' +
         '</div>' +
         '<div class="cn-controls">' +
-          '<div class="cn-gauge-wrap"><div class="cn-gauge-label"><span>파워 게이지</span><span>퍼펙트·좋아요 = <b>×1 이상 보장</b> · 보통 = 꽝도 대박도 있어요</span></div>' +
+          '<div class="cn-gauge-wrap"><div class="cn-gauge-label"><span>파워 게이지</span><span>퍼펙트·좋아요 = <b>×1 이상 보장</b> · 보통 = 보상 폭이 커요</span></div>' +
             '<div class="cn-gauge" id="cn-gauge"><i class="cn-needle" id="cn-needle"></i></div></div>' +
           '<button class="cn-fire" type="button" id="cn-fire" data-cn="fire">발사! <span class="num">' + K + fmt(m.cost) + '</span></button>' +
         '</div>' +
@@ -5249,7 +5249,7 @@ img, svg, video { max-width: 100%; }
       floatFx(); burst(['#FF4D4F', '#FFE07A', '#FFFFFF', '#FF8FB1'], 100, 12, cx, cy); burst(['#FFFFFF', '#FFF4D6'], 30, 9, cx, cy, 'p');
       rain(['#FFC64E', '#FF8FB1', '#7CD992', '#519CFF', '#FFFFFF'], 130);
       restart(cnEl('cn-flash'), 'on'); restart(st, 'shake');
-      const bn = document.createElement('div'); bn.className = 'cn-banner'; bn.innerHTML = '대박! ' + fmt(Math.round(dist)) + 'm<small>' + pkMulText(mul) + ' · 강냉이 ' + fmt(got) + '개</small>';
+      const bn = document.createElement('div'); bn.className = 'cn-banner'; bn.innerHTML = '최고 기록! ' + fmt(Math.round(dist)) + 'm<small>성공 보상 강냉이 ' + fmt(got) + '개</small>';
       st.appendChild(bn); setTimeout(() => bn.remove(), 1900);
     }
     toast('', '팝콘 대포 · ' + grade.name + ' · ' + fmt(Math.round(dist)) + 'm · 강냉이 ' + fmt(got) + '개', true);
@@ -5301,9 +5301,9 @@ img, svg, video { max-width: 100%; }
   const slEl = id => document.getElementById(id);
   function slSyncPrizes(m) {
     const C = slChars(m), P = slProb(m);
-    m.prizes = C.map((c, i) => ({ g: slGrade(c.mult), name: c.name + ' 완성 ' + pkMulText(c.mult), kind: 'kernel', val: slPay(m, c.mult), cost: 0, w: +(Math.pow(P[i], 3) * 100).toFixed(4) }));
+    m.prizes = C.map((c, i) => ({ g: slGrade(c.mult), name: c.name + ' 완성 · 성공 보상 ' + fmt(slPay(m, c.mult)) + '개', kind: 'kernel', val: slPay(m, c.mult), cost: 0, w: +(Math.pow(P[i], 3) * 100).toFixed(4) }));
     const top = C.reduce((b, c) => c.mult > b.mult ? c : b, C[0]);
-    m.top = top.name + ' 완성 ' + pkMulText(top.mult) + ' · 강냉이 ' + fmt(slPay(m, top.mult)) + '개';
+    m.top = top.name + ' 완성 · 성공 보상 강냉이 ' + fmt(slPay(m, top.mult)) + '개';
   }
   // 캐릭터 그림은 한 번만 CSS 클래스로 등록(칸마다 data URI를 넣지 않는다)
   function slStyle() {
@@ -5375,7 +5375,7 @@ img, svg, video { max-width: 100%; }
     if (!slN) return '<section class="sl-panel"><p class="qmeta">직소 퍼즐에 상품이 없어 상품 슬롯을 열 수 없어요.</p></section>';
     const rows = V.list.map((c, i) => ({ c, i, p3: Math.pow(P[i], 3) })).sort((a, b) => V.goods ? b.c.cost - a.c.cost : b.c.mult - a.c.mult).map(({ c, i, p3 }) =>
       '<tr><td><i class="sl-thumb ' + V.pre + i + '" aria-hidden="true"></i>' + slEsc(c.name) + '</td><td class="num rate">' + slPctTxt(P[i]) + '</td><td class="num">' + slPctTxt(p3) + '</td>' +
-      (V.goods ? '<td class="num">' + fmt(c.cost) + '원</td>' : '<td><span class="chip" style="background:' + pkColor(c.mult) + '">' + pkMulText(c.mult) + '</span></td><td class="num">' + fmt(slPay(m, c.mult)) + '개</td>') + '</tr>').join('');
+      (V.goods ? '<td class="num">' + fmt(c.cost) + '원</td>' : '<td class="num">강냉이 ' + fmt(slPay(m, c.mult)) + '개</td>') + '</tr>').join('');
     const bulbs = '<span class="sl-bulbs" aria-hidden="true">' + '<i></i>'.repeat(13) + '</span>';
     const info = V.goods
       ? '<p>직소 퍼즐의 <b>상품 그림을 위·가운데·아래</b>로 나눈 릴 3개가 돌아가요. 위부터 차례로 멈추고, 세 칸이 모두 같은 상품이면 <b>그 상품</b>을 받아요(보관함으로 들어가요).</p>' +
@@ -5396,7 +5396,7 @@ img, svg, video { max-width: 100%; }
         '<aside class="cn-info">' +
           '<h3 id="sl-h">' + m.name + ' <small class="qmeta">1회 ' + K + fmt(num(m.cost)) + '</small></h3>' + info +
           (V.goods ? '' : '<div class="sl-legend">' + V.list.map((c, i) => '<span><i class="' + V.pre + i + '"></i>' + slEsc(c.name) + '</span>').join('') + '</div>') +
-          '<div class="cn-table-wrap"><table class="cn-table sl-paytable"><thead><tr><th>' + V.unit + '</th><th>출현</th><th>3개 일치</th>' + (V.goods ? '<th>상품 가치</th>' : '<th>배수</th><th>받는 강냉이</th>') + '</tr></thead><tbody>' + rows + '</tbody>' +
+          '<div class="cn-table-wrap"><table class="cn-table sl-paytable"><thead><tr><th>' + V.unit + '</th><th>출현</th><th>3개 일치</th>' + (V.goods ? '<th>상품 가치</th>' : '<th>성공 보상</th>') + '</tr></thead><tbody>' + rows + '</tbody>' +
           '<tfoot><tr><td>합계</td><td></td><td class="num">' + slPctTxt(slHit(m)) + '</td>' + (V.goods ? '<td></td>' : '<td colspan="2" class="num">RTP ' + pct(slRtp(m)) + '</td>') + '</tr></tfoot></table></div>' +
         '</aside>' +
       '</div></section>';
@@ -5515,19 +5515,19 @@ img, svg, video { max-width: 100%; }
         state.feed.unshift({ g, item: c.name, who: '나 · 상품 슬롯' }); renderFeed(true);
         if (g === 'S' || g === 'A') toast('방송 오버레이 미리보기', '나님이 투네랜드 상품 슬롯에서 ' + c.name + '에 당첨!');
         saveMe(); renderHUD(true); renderInv();
-        d = { bg: c.bg, ink: c.ink, cls: V.pre + ci, goods: true, tier, label: tier === 'top' ? '대박 상품!' : tier === 'hi' ? '빅 히트!' : '상품 당첨!', title: c.name + ' 당첨!',
+        d = { bg: c.bg, ink: c.ink, cls: V.pre + ci, goods: true, tier, label: tier === 'top' ? '최고 상품 당첨!' : tier === 'hi' ? '좋은 상품 당첨!' : '상품 당첨!', title: c.name + ' 당첨!',
           winHTML: '<span class="chip" style="background:' + c.ink + '">' + fmt(c.cost) + '원 상당</span>보관함에 넣어 드렸어요', count: 0 };
         if (status) status.innerHTML = '<b>' + slEsc(c.name) + '</b> 당첨! 보관함에서 받거나 선물할 수 있어요';
       } else {
         const got = slPay(m, c.mult), tier = c.mult >= 50 ? 'top' : c.mult >= 10 ? 'hi' : 'mid';
         state.balance += got;
-        const p = { g: slGrade(c.mult), name: '캐릭터 슬롯 ' + c.name + ' 완성 ' + pkMulText(c.mult) + ' · ' + fmt(got) + '개', kind: 'kernel', val: got };
+        const p = { g: slGrade(c.mult), name: '캐릭터 슬롯 ' + c.name + ' 완성 · 성공 보상 ' + fmt(got) + '개', kind: 'kernel', val: got };
         recordResult(p, m);
         if (c.mult >= 20) { state.feed.unshift({ g: p.g, item: '강냉이 ' + fmt(got) + '개', who: '나 · 캐릭터 슬롯 ' + c.name }); renderFeed(true); }
         saveMe(); renderHUD(true);
-        d = { bg: c.bg, ink: c.ink, cls: V.pre + ci, goods: false, tier, label: tier === 'top' ? '대박 잭팟!' : tier === 'hi' ? '빅 히트!' : '캐릭터 완성!', title: c.name + ' 완성!',
-          winHTML: '<span class="chip" style="background:' + pkColor(c.mult) + '">' + pkMulText(c.mult) + '</span>강냉이를 받았어요<b class="num">' + K + '<span id="sl-m-got">0</span>개</b>', count: got };
-        if (status) status.innerHTML = '<b>' + slEsc(c.name) + '</b> 완성! ' + pkMulText(c.mult) + ' · 강냉이 <b>' + fmt(got) + '개</b>를 받았어요';
+        d = { bg: c.bg, ink: c.ink, cls: V.pre + ci, goods: false, tier, label: tier === 'top' ? '최고 보상 성공!' : tier === 'hi' ? '큰 보상 성공!' : '캐릭터 완성!', title: c.name + ' 완성!',
+          winHTML: '<span class="chip" style="background:' + pkColor(c.mult) + '">성공 보상</span>강냉이를 받았어요<b class="num">' + K + '<span id="sl-m-got">0</span>개</b>', count: got };
+        if (status) status.innerHTML = '<b>' + slEsc(c.name) + '</b> 완성! 성공 보상 강냉이 <b>' + fmt(got) + '개</b>를 받았어요';
       }
       if (!reels) return done();
       reels.classList.add('win'); SFX.land(d.tier);
@@ -5550,7 +5550,7 @@ img, svg, video { max-width: 100%; }
   // =====================================================================
   // 냥냥 레이스: 캐릭터 5마리 중 하나를 골라 '1등 맞히기' 또는 '3위 안 맞히기'에 강냉이를 건다.
   // 순위는 출발 순간 우승 비중으로 정해지고(앞 순위부터 차례로 뽑는 방식), 달리는 장면은 그 순위에 맞춘 연출이다(역전·사진 판정).
-  // RTP = 맞힐 확률 × 배당. 손님이 가장 유리한 선택만 해도 목표를 넘지 않도록 '최대 RTP'로 관리한다.
+  // RTP = 맞힐 확률 × 보상 배수. 손님이 가장 유리한 선택만 해도 목표를 넘지 않도록 '최대 RTP'로 관리한다.
   const RC_DEF = [{ name: '주황 고양이', w: 35, win: 2.4, show: 1 }, { name: '갈색 강아지', w: 25, win: 3.4, show: 1.15 }, { name: '판다 고양이', w: 20, win: 4.2, show: 1.3 }, { name: '개구리', w: 12, win: 7, show: 1.85 }, { name: '초록 공룡', w: 8, win: 10.5, show: 2.65 }];
   const RC = { running: false, pick: 0, type: 'win', bet: 0, raf: 0, hist: [] };
   const raceMachine = () => machines.find(m => m.mode === 'race');
@@ -5654,9 +5654,9 @@ img, svg, video { max-width: 100%; }
         '<div class="rc-board" id="rc-board">' + rcBoardHTML(m) + '</div>' +
         '<aside class="cn-info">' +
           '<h3 id="rc-h">' + m.name + ' <small class="qmeta">' + K + fmt(num(m.cost)) + '부터 ' + K + fmt(rcBets(m).at(-1)) + '까지</small></h3>' +
-          '<p>캐릭터 5마리가 달려요. 응원할 캐릭터와 맞히는 방법을 고르고 강냉이를 걸면, 맞혔을 때 배당만큼 강냉이를 받아요.</p>' +
-          '<ul><li><b>1등 맞히기</b>는 그 캐릭터가 1등일 때, <b>3위 안 맞히기</b>는 3위 안에 들 때 받아요.</li><li>우승 확률이 낮은 캐릭터일수록 배당이 커요.</li><li>순위는 출발하는 순간 아래 확률대로 정해지고, 달리는 동안의 역전은 연출이에요.</li><li>어떤 선택을 해도 평균 환원(RTP)은 ' + pct(Math.min(...X.flatMap(x => [x.win, x.show]))) + '~' + pct(rcMaxRtp(m)) + '예요.</li><li>스페이스 바로도 출발할 수 있어요.</li></ul>' +
-          '<div class="cn-table-wrap"><table class="cn-table sl-paytable"><thead><tr><th>캐릭터</th><th>1등 확률</th><th>1등 배당</th><th>3위 안 확률</th><th>3위 안 배당</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+          '<p>캐릭터 5마리가 달려요. 응원할 캐릭터와 맞히는 방법을 고르고 참가비를 내고, 맞히면 성공 보상만큼 강냉이를 받아요.</p>' +
+          '<ul><li><b>1등 맞히기</b>는 그 캐릭터가 1등일 때, <b>3위 안 맞히기</b>는 3위 안에 들 때 받아요.</li><li>우승 확률이 낮은 캐릭터일수록 성공 보상이 커요.</li><li>순위는 출발하는 순간 아래 확률대로 정해지고, 달리는 동안의 역전은 연출이에요.</li><li>어떤 선택을 해도 평균 환원(RTP)은 ' + pct(Math.min(...X.flatMap(x => [x.win, x.show]))) + '~' + pct(rcMaxRtp(m)) + '예요.</li><li>스페이스 바로도 출발할 수 있어요.</li></ul>' +
+          '<div class="cn-table-wrap"><table class="cn-table sl-paytable"><thead><tr><th>캐릭터</th><th>1등 확률</th><th>1등 보상 배수</th><th>3위 안 확률</th><th>3위 안 보상 배수</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
         '</aside>' +
       '</div></section>';
   }
@@ -5797,7 +5797,7 @@ img, svg, video { max-width: 100%; }
       const box = rcEl('rc-pod-me'); if (!box) { done(); renderHUD(true); return; }
       const name = slEsc(R[b.pick].name);
       if (hit) {
-        box.innerHTML = '<div class="rc-stamp hit' + (tier !== 'mid' ? ' big' : '') + '">' + (tier === 'top' ? '대박 적중!' : '적중!') + '<small>' + name + ' ' + rank + '위 · ' + rcMul(mul) + ' · <b class="num">+<span id="rc-st-got">0</span></b></small></div>';
+        box.innerHTML = '<div class="rc-stamp hit' + (tier !== 'mid' ? ' big' : '') + '">' + (tier === 'top' ? '최고 보상 성공!' : '성공!') + '<small>' + name + ' ' + rank + '위 · ' + rcMul(mul) + ' · <b class="num">+<span id="rc-st-got">0</span></b></small></div>';
         SFX.land(tier);
         const out = rcEl('rc-st-got'), t0 = performance.now();
         const tick = now => { const t = Math.min(1, (now - t0) / 800), e = 1 - Math.pow(1 - t, 3); if (out) out.textContent = fmt(Math.round(got * e)); if (t < 1) requestAnimationFrame(tick); };
@@ -5808,7 +5808,7 @@ img, svg, video { max-width: 100%; }
         if (tier === 'top') restart(st, 'shake');
         setTimeout(() => rcFly(stamp, got), 500);
         setTimeout(done, 900);
-        setTimeout(() => { if (rcEl('rc-stage') && !RC.running) rcShowWin(m, { ci: b.pick, tier, label: tier === 'top' ? '대박 적중!' : b.type === 'win' ? '1등 적중!' : '3위 안 적중!', title: R[b.pick].name + ' ' + rank + '위!', mul, got }); }, 2000);
+        setTimeout(() => { if (rcEl('rc-stage') && !RC.running) rcShowWin(m, { ci: b.pick, tier, label: tier === 'top' ? '최고 보상 성공!' : b.type === 'win' ? '1등 맞히기 성공!' : '3위 안 맞히기 성공!', title: R[b.pick].name + ' ' + rank + '위!', mul, got }); }, 2000);
       } else {
         box.innerHTML = '<div class="rc-stamp miss">아쉬워요<small>' + name + ' ' + rank + '위 · ' + (b.type === 'win' ? '1등' : '3위 안') + ' 미적중</small></div>';
         SFX.lose();
@@ -5926,9 +5926,9 @@ img, svg, video { max-width: 100%; }
     const F = fsFish(m), B = fsBaits(m);
     m.baits = B; m.cost = B[0].cost;
     m.fish = F.map(f => ({ id: f.id, mult: f.mult, probs: f.probs.slice(0, B.length) }));
-    m.prizes = F.map(f => ({ g: f.g, name: f.name + ' ' + rcMul(f.mult), kind: 'kernel', val: Math.round(B[0].cost * f.mult), cost: 0, w: f.probs[0] }));
+    m.prizes = F.map(f => ({ g: f.g, name: f.name + ' · 성공 보상 ' + fmt(Math.round(B[0].cost * f.mult)) + '개', kind: 'kernel', val: Math.round(B[0].cost * f.mult), cost: 0, w: f.probs[0] }));
     const top = F.reduce((b, f) => f.mult > b.mult ? f : b, F[0]);
-    m.top = top.name + ' ' + rcMul(top.mult);
+    m.top = top.name + ' · 성공 보상 강냉이 ' + fmt(Math.round(B[0].cost * top.mult)) + '개';
   }
   // 물고기 그림(SVG): 등은 진하고 배는 밝은 그라데이션, 비늘 무늬, 반투명 지느러미, 반짝이는 눈. 꽝은 잡동사니 그림
   let fsArtN = 0;
@@ -6056,7 +6056,7 @@ img, svg, video { max-width: 100%; }
         '<div class="fs-bk-art">' + fsArt(f, 'fs-bk-svg') + (r ? '' : '<span class="fs-bk-q">?</span>') + '</div>' +
         '<div class="fs-bk-body">' +
           '<div class="fs-bk-name"><span class="fs-dex-g g' + f.g + '">' + f.g + '</span><b>' + slEsc(f.name) + '</b>' + (r ? '<span class="fs-bk-ok">발견</span>' : '<span class="fs-bk-no">미발견</span>') + '</div>' +
-          '<dl class="fs-bk-meta"><div><dt>배수</dt><dd class="num">' + rcMul(f.mult) + '</dd></div><div><dt>확률</dt><dd class="num">' + (+f.probs[0].toFixed(2)) + '%</dd></div><div><dt>' + (junk ? '받는 강냉이' : '크기') + '</dt><dd class="num">' + (junk ? '0개' : f.min + '~' + f.max + 'cm') + '</dd></div></dl>' +
+          '<dl class="fs-bk-meta"><div><dt>성공 보상</dt><dd class="num">' + fmt(Math.round(B[0].cost * f.mult)) + '개</dd></div><div><dt>확률</dt><dd class="num">' + (+f.probs[0].toFixed(2)) + '%</dd></div><div><dt>' + (junk ? '받는 강냉이' : '크기') + '</dt><dd class="num">' + (junk ? '0개' : f.min + '~' + f.max + 'cm') + '</dd></div></dl>' +
           '<div class="fs-bk-rec">' + (r
             ? (junk ? '모은 잡동사니 <b>' + jk.length + ' / ' + FS_JUNK.length + '종</b> · ' + r.n + '개' : '최대 <b class="num">' + r.max + 'cm</b> · ' + r.n + '마리') + (r.first ? ' · 첫 포획 ' + r.first : '')
             : '아직 못 낚았어요') + '</div>' +
@@ -6079,7 +6079,7 @@ img, svg, video { max-width: 100%; }
     const m = fishMachine(); if (!m) return '';
     slStyle(); fsSync(m);
     const F = fsFish(m), B = fsBaits(m);
-    const rows = F.slice().reverse().map(f => '<tr><td><span class="fs-tbl-art">' + fsArt(f) + '</span>' + slEsc(f.name) + '</td><td><span class="chip" style="background:' + pkColor(f.mult) + '">' + rcMul(f.mult) + '</span></td>' + '<td class="num">' + (+f.probs[0].toFixed(2)) + '%</td><td class="num">' + fmt(Math.round(B[0].cost * f.mult)) + '개</td></tr>').join('');
+    const rows = F.slice().reverse().map(f => '<tr><td><span class="fs-tbl-art">' + fsArt(f) + '</span>' + slEsc(f.name) + '</td><td class="num">' + (+f.probs[0].toFixed(2)) + '%</td><td class="num">강냉이 ' + fmt(Math.round(B[0].cost * f.mult)) + '개</td></tr>').join('');
     return '<section class="fs-panel" aria-labelledby="fs-h">' +
       '<div class="rc-wrap">' +
         '<div class="fs-stage" id="fs-stage">' +
@@ -6108,9 +6108,9 @@ img, svg, video { max-width: 100%; }
         '<div class="rc-board fs-dex" id="fs-dex">' + fsDexHTML(m) + '</div>' +
         '<aside class="cn-info">' +
           '<h3 id="fs-h">' + m.name + ' <small class="qmeta">1회 ' + K + fmt(B[0].cost) + '</small></h3>' +
-          '<p>입장권(1회 ' + K + fmt(B[0].cost) + ')을 내고 낚싯대를 던지고, 찌가 <b>쑥 잠길 때</b> [챔질!]을 누르면 물고기를 낚아요. 낚은 물고기의 <b>배수 × 입장권</b>만큼 강냉이를 받아요.</p>' +
+          '<p>입장권(1회 ' + K + fmt(B[0].cost) + ')을 내고 낚싯대를 던지고, 찌가 <b>쑥 잠길 때</b> [챔질!]을 누르면 물고기를 낚아요. 물고기마다 정해진 <b>성공 보상</b>만큼 강냉이를 받아요.</p>' +
           '<ul><li>찌가 살짝 까딱이는 건 가짜 입질이에요. 너무 빨리 누르면 물고기가 도망가요.</li><li>찌가 잠긴 뒤 0.7초 안에 눌러야 해요. 늦으면 놓쳐요.</li><li>어떤 물고기가 물지는 던지는 순간 아래 확률대로 정해지고, 크기는 기록용이에요.</li><li>챔질에 모두 성공할 때 평균 환원(RTP)은 ' + pct(fsRtp(m, 0) / fsHit(m)) + '예요.</li><li>처음 낚은 물고기는 도감에 올라가고, 최대 크기가 기록돼요.</li></ul>' +
-          '<div class="cn-table-wrap"><table class="cn-table sl-paytable"><thead><tr><th>물고기</th><th>배수</th><th>확률</th><th>받는 강냉이</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+          '<div class="cn-table-wrap"><table class="cn-table sl-paytable"><thead><tr><th>물고기</th><th>확률</th><th>성공 보상</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
         '</aside>' +
       '</div></section>';
   }
@@ -6440,7 +6440,7 @@ img, svg, video { max-width: 100%; }
     if (junk) FS.rec[f.id].junk = Array.from(new Set([].concat(rec && rec.junk ? rec.junk : (rec ? [0] : []), FS.cur.junk)));
     fsSaveRec();
     state.balance += got;
-    const p = { g: f.g, name: '냥 낚시터 ' + f.name + (size ? ' ' + size + 'cm' : '') + ' ' + rcMul(f.mult) + ' · ' + fmt(got) + '개', kind: 'kernel', val: got };
+    const p = { g: f.g, name: '냥 낚시터 ' + f.name + (size ? ' ' + size + 'cm' : '') + ' · 성공 보상 ' + fmt(got) + '개', kind: 'kernel', val: got };
     recordResult(p, m);
     if (f.g === 'S' || f.g === 'A') { state.feed.unshift({ g: f.g, item: f.name + (size ? ' ' + size + 'cm' : ''), who: '나 · 냥 낚시터' }); renderFeed(true); toast('방송 오버레이 미리보기', '나님이 투네랜드 낚시터에서 ' + f.name + ' ' + size + 'cm를 낚았어요!'); }
     saveMe(); renderHUD(true);
@@ -6454,7 +6454,7 @@ img, svg, video { max-width: 100%; }
           fsArt(Object.assign({}, f, { junk: FS.cur.junk }), 'fs-catch-art') +
           '<div class="fs-catch-name"><span class="fs-dex-g g' + f.g + '">' + f.g + '</span>' + slEsc(nm) + (size ? ' <b class="num"><span id="fs-cm">0</span>cm</b>' : '') + '</div>' +
           (size ? '<div class="fs-tape" style="--w:' + Math.min(100, Math.round((size - f.min) / Math.max(1, f.max - f.min) * 100)) + '%"><i></i><small>' + f.min + '</small><small>' + f.max + 'cm</small></div>' : '') +
-          '<div class="fs-catch-pay">' + (got ? '<span class="chip" style="background:' + pkColor(f.mult) + '">' + rcMul(f.mult) + '</span> 강냉이 <b class="num">+<span id="fs-got">0</span></b>' : '<span class="fs-junk-line">' + slEsc(junk ? junk.line : '꽝이에요… 다음엔 물고기를!') + '</span>') + '</div>' +
+          '<div class="fs-catch-pay">' + (got ? '<span class="chip" style="background:' + pkColor(f.mult) + '">성공 보상</span> 강냉이 <b class="num">+<span id="fs-got">0</span></b>' : '<span class="fs-junk-line">' + slEsc(junk ? junk.line : '꽝이에요… 다음엔 물고기를!') + '</span>') + '</div>' +
           '<small class="fs-catch-hint">누르면 닫혀요</small>' +
         '</div>';
       c.hidden = false;
@@ -6760,7 +6760,7 @@ img, svg, video { max-width: 100%; }
       // 당첨 축하: 전구 무지개·후광 폭발·네온 글자·강냉이 분수·번쩍임
       cab.classList.add('won', 'party', 't-' + tier); SFX.land(tier);
       restart(wlEl('wl-flash'), 'on'); restart(st, 'boom');
-      wlShout(tier === 'top' ? 'JACKPOT!!<small>' + slEsc(x.name) + ' 3개 · ' + rcMul(x.mult) + '</small>' : tier === 'hi' ? 'BIG WIN!<small>' + slEsc(x.name) + ' 3개 · ' + rcMul(x.mult) + '</small>' : 'WIN!<small>' + slEsc(x.name) + ' 3개 · ' + rcMul(x.mult) + '</small>', 'win t-' + tier, tier === 'mid' ? 1400 : 2000);
+      wlShout(tier === 'top' ? '최고 보상 성공!!<small>' + slEsc(x.name) + ' 3개 · ' + rcMul(x.mult) + '</small>' : tier === 'hi' ? '큰 보상 성공!<small>' + slEsc(x.name) + ' 3개 · ' + rcMul(x.mult) + '</small>' : '보상 성공!<small>' + slEsc(x.name) + ' 3개 · ' + rcMul(x.mult) + '</small>', 'win t-' + tier, tier === 'mid' ? 1400 : 2000);
       wlFountain(tier === 'top' ? 46 : tier === 'hi' ? 30 : 16, tier === 'top' ? 1.3 : 1);
       const r = st.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       floatFx(); burst([x.c, '#FFE066', '#FFFFFF', '#FF8FB1'], tier === 'top' ? 140 : tier === 'hi' ? 90 : 50, tier === 'top' ? 14 : 10, cx, cy);
@@ -6804,7 +6804,7 @@ img, svg, video { max-width: 100%; }
     const bg = x.id === 'seven' ? '#FFE3E3' : x.id === 'bar' ? '#E9ECEF' : x.id === 'bell' ? '#FFF3BF' : x.id === 'grape' ? '#E5DBFF' : x.id === 'lemon' ? '#FFF9DB' : '#FFE3E3';
     const sparks = [[12, 18], [84, 14], [8, 52], [90, 46], [22, 70], [78, 72]].map(([a, b], i) => '<i class="sl-m-spark" style="left:' + a + '%;top:' + b + '%;animation-delay:' + (i * .23).toFixed(2) + 's"></i>').join('');
     el.innerHTML = '<div class="sl-m-card' + (tier === 'top' ? ' top' : '') + '" style="--mc:' + bg + ';--mi:' + x.c + '"><div class="sl-m-rays" aria-hidden="true"></div>' + sparks +
-      '<div class="sl-m-label">' + (tier === 'top' ? '잭팟!' : tier === 'hi' ? '빅 히트!' : '당첨!') + '</div>' +
+      '<div class="sl-m-label">' + (tier === 'top' ? '최고 보상 성공!' : tier === 'hi' ? '큰 보상 성공!' : '보상 성공!') + '</div>' +
       '<div class="wl-m-art"><svg viewBox="-70 -26 140 52" aria-hidden="true">' + [-44, 0, 44].map((dx, i) => '<g transform="translate(' + dx + ' 0)"><circle r="22" fill="#FFFFFF" stroke="' + x.c + '" stroke-width="2.5"/>' + wlSym(x.id, 34) + '</g>').join('') + '</svg></div>' +
       '<h3 id="wl-m-title">' + slEsc(x.name) + ' 3개!</h3>' +
       '<p class="sl-m-win"><span class="chip" style="background:' + pkColor(x.mult) + '">' + rcMul(x.mult) + '</span>강냉이를 받았어요<b class="num">' + K + '<span id="wl-m-got">0</span>개</b></p>' +
@@ -7096,7 +7096,7 @@ img, svg, video { max-width: 100%; }
     const goods = p.kind === 'product';
     const sparks = [[12, 18], [84, 14], [8, 52], [90, 46], [22, 70], [78, 72]].map(([a, b], k) => '<i class="sl-m-spark" style="left:' + a + '%;top:' + b + '%;animation-delay:' + (k * .23).toFixed(2) + 's"></i>').join('');
     el.innerHTML = '<div class="sl-m-card' + (tier === 'top' ? ' top' : '') + '" style="--mc:#FFF3BF;--mi:#E8590C"><div class="sl-m-rays" aria-hidden="true"></div>' + sparks +
-      '<div class="sl-m-label">' + (tier === 'top' ? '대박 당첨!' : tier === 'hi' ? '당첨!' : '당첨') + '</div>' +
+      '<div class="sl-m-label">' + (tier === 'top' ? '최고 등급 당첨!' : tier === 'hi' ? '당첨!' : '당첨') + '</div>' +
       '<div class="lt-m-art lt-m-row">' + [0, 1, 2].map(() => '<span class="lt-m-cell">' + ltArt(m, i, 'lt-m-pic') + '</span>').join('') + '</div>' +
       '<h3 id="lt-m-title">' + slEsc(p.name) + '</h3>' +
       '<p class="sl-m-win">' + (goods ? '<span class="chip" style="background:#E8590C">' + fmt(num(p.cost)) + '원 상당</span>보관함에 넣어 드렸어요' : '강냉이를 받았어요<b class="num">' + K + fmt(num(p.val)) + '개</b>') + '</p>' +
@@ -7137,10 +7137,10 @@ img, svg, video { max-width: 100%; }
   const brRtp = m => brMult(m) * brWinP(m);
   function brSync(m) {
     const c = num(m.cost), x = brMult(m), n = brNeed(m);
-    m.prizes = [{ g: x >= 10 ? 'S' : x >= 3 ? 'A' : 'B', name: '칼 ' + n + '개 버티기 성공 ×' + x, kind: 'kernel', val: Math.floor(c * x), cost: 0, w: 1 }];
-    m.top = '칼 ' + n + '개 버티기 ×' + x;
+    m.prizes = [{ g: x >= 10 ? 'S' : x >= 3 ? 'A' : 'B', name: '칼 ' + n + '개 버티기 성공 · 성공 보상 ' + fmt(Math.floor(c * x)) + '개', kind: 'kernel', val: Math.floor(c * x), cost: 0, w: 1 }];
+    m.top = '칼 ' + n + '개 버티기 · 성공 보상 강냉이 ' + fmt(Math.floor(c * x)) + '개';
   }
-  const brTxt = x => '×' + (x >= 100 ? Math.round(x) : x >= 10 ? +x.toFixed(1) : x.toFixed(2));
+  const brMul = x => '×' + (x >= 100 ? Math.round(x) : x >= 10 ? +x.toFixed(1) : x.toFixed(2));
 
   // ----- 해적 냥이(직접 그린 에셋): 흰 고양이 + 하늘색 몸통 + 빨간 해적 두건. face = 'idle' | 'sweat' | 'laugh'
   function brHeadSVG(face) {
@@ -7268,7 +7268,7 @@ img, svg, video { max-width: 100%; }
         '<div class="br-stage" id="br-stage">' +
           '<div class="br-sky" aria-hidden="true"><i class="br-moon"></i><i class="br-rays"></i><i class="br-sea"></i><i class="br-fog"></i>' + BR_RAIL + '<i class="br-deck"></i><i class="br-lamp l"></i><i class="br-lamp r"></i>' + '<i class="br-fly"></i>'.repeat(8) + '</div>' +
           '<div class="br-hud"><span>칼 <b class="num" id="br-k">0</b>/<span class="num">' + n + '</span></span><span>다음 생존 <b class="num" id="br-odds">-</b></span></div>' +
-          '<div class="br-mult" id="br-mult"><small>' + n + '개 버티면</small><b class="num" id="br-x">' + brTxt(x) + '</b><em class="num" id="br-xv">' + K + fmt(Math.floor(c * x)) + '</em></div>' +
+          '<div class="br-mult" id="br-mult"><small>' + n + '개 버티면 성공 보상</small><b class="num" id="br-x">' + K + fmt(Math.floor(c * x)) + '</b></div>' +
           '<div class="br-wrap" id="br-wrap"><i class="br-shadow"></i><div class="br-body">' + B.back + '<div class="br-head" id="br-head">' + brHeadSVG('idle') + '</div>' + B.front +
             '<div class="br-holes" id="br-holes"></div><svg class="br-swords" id="br-swords" viewBox="0 0 ' + BR_W + ' ' + BR_H + '" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>' +
           '<div class="br-danger" aria-hidden="true"></div>' +
@@ -7278,7 +7278,7 @@ img, svg, video { max-width: 100%; }
         '<div class="br-btns"><button class="sl-btn br-go" type="button" id="br-go">게임 시작 <span class="num">' + K + fmt(c) + '</span></button></div>' +
       '</div>' +
       '<aside class="cn-info"><h3 id="br-h">' + m.name + ' <small class="qmeta">입장 ' + K + fmt(c) + '</small></h3>' +
-        '<p>입장하면 통 구멍 <b>' + N + '개</b> 중 <b>' + T + '개</b>에 해적이 숨어요. 칼 <b>' + n + '개를 모두 꽂을 때까지</b> 해적이 튀어나오지 않으면 입장료의 <b>' + brTxt(x) + '</b>(강냉이 ' + fmt(Math.floor(c * x)) + '개)를 받아요.</p>' +
+        '<p>입장하면 통 구멍 <b>' + N + '개</b> 중 <b>' + T + '개</b>에 해적이 숨어요. 칼 <b>' + n + '개를 모두 꽂을 때까지</b> 해적이 튀어나오지 않으면 성공 보상 <b>강냉이 ' + fmt(Math.floor(c * x)) + '개</b>를 받아요.</p>' +
         '<ul><li>중간에 멈추고 받을 수는 없어요. ' + n + '개를 다 버텨야만 보상이 있어요.</li><li>해적이 숨은 구멍에 꽂으면 해적이 튀어나와 그 판은 끝나요(0개).</li><li>해적 위치는 입장하는 순간 무작위로 정해지고, 어느 구멍을 고르든 확률은 같아요.</li><li>성공 확률 ' + slPctTxt(brWinP(m)) + ' · 평균 환원(RTP) ' + pct(brRtp(m)) + '예요.</li></ul>' +
         '<div class="cn-table-wrap"><table class="cn-table sl-paytable"><thead><tr><th>단계</th><th>이번 칼 생존</th><th>여기까지 버틸 확률</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       '</aside></div></section>';
@@ -7300,7 +7300,7 @@ img, svg, video { max-width: 100%; }
     brEl('br-k').textContent = k;
     const left = BRL.N - k, odds = BRL.on && left > 0 ? (left - BRL.T) / left : null;
     brEl('br-odds').textContent = odds == null ? '-' : Math.round(odds * 100) + '%';
-    brEl('br-x').textContent = BRL.over && BRL.lastWin ? '+' + fmt(BRL.lastWin) : brTxt(x);
+    brEl('br-x').innerHTML = BRL.over && BRL.lastWin ? '+' + fmt(BRL.lastWin) : K + fmt(Math.floor(num(m.cost) * x));
     const st = brEl('br-stage'); st.classList.toggle('hot', !!(BRL.on && odds != null && odds < .75)); st.classList.toggle('live', BRL.on); st.classList.toggle('br-over', BRL.over && !BRL.lastWin);
     const go = brEl('br-go');
     go.disabled = BRL.busy || BRL.on;
@@ -7315,7 +7315,7 @@ img, svg, video { max-width: 100%; }
       return '<span class="br-slot' + cls + '"><i class="br-rk">' + brRackSword(i) + '</i><small>' + (fail ? '해적!' : done ? '성공' : Math.round(brStepP(m, i) * 100) + '%') + '</small></span>';
     }).join('');
     const s = brEl('br-status');
-    if (s && !BRL.on && !BRL.over) s.innerHTML = '해적이 통 속 구멍 <b>' + BRL.T + '곳</b>에 숨어요. 칼 <b>' + n + '개</b>를 모두 버티면 <b>' + brTxt(x) + '</b>!';
+    if (s && !BRL.on && !BRL.over) s.innerHTML = '해적이 통 속 구멍 <b>' + BRL.T + '곳</b>에 숨어요. 칼 <b>' + n + '개</b>를 모두 버티면 성공 보상 <b>강냉이 ' + fmt(Math.floor(num(m.cost) * x)) + '개</b>!';
   }
   function brStart() {
     const m = pirateMachine(); if (!m || BRL.on || BRL.busy) return;
@@ -7413,7 +7413,7 @@ img, svg, video { max-width: 100%; }
     const c = num(m.cost), n = brNeed(m), x = brMult(m), got = Math.floor(c * x);
     BRL.on = false; BRL.over = true; BRL.lastWin = got;
     state.balance += got;
-    const p = { g: x >= 10 ? 'S' : x >= 3 ? 'A' : 'B', name: '해적 통 룰렛 칼 ' + n + '개 버티기 성공 ' + brTxt(x) + ' · ' + fmt(got) + '개', kind: 'kernel', val: got };
+    const p = { g: x >= 10 ? 'S' : x >= 3 ? 'A' : 'B', name: '해적 통 룰렛 칼 ' + n + '개 버티기 성공 · 성공 보상 ' + fmt(got) + '개', kind: 'kernel', val: got };
     recordResult(p, m);
     state.feed.unshift({ g: p.g, item: '강냉이 ' + fmt(got) + '개', who: '나 · 해적 통 룰렛 ' + n + '개 버티기' }); renderFeed(true);
     saveMe(); renderHUD(true);
@@ -7422,9 +7422,9 @@ img, svg, video { max-width: 100%; }
     BRL.traps.forEach(t => { const b = brEl('br-holes') && brEl('br-holes').querySelector('[data-brh="' + t + '"]'); if (b) b.classList.add('trap', 'calm'); });
     if (st) {
       const ch = document.createElement('div'); ch.className = 'br-chest'; ch.innerHTML = BR_CHEST; st.appendChild(ch); setTimeout(() => ch.remove(), 2600);
-      const sh = document.createElement('div'); sh.className = 'wl-shout win t-top br-winshout'; sh.innerHTML = '보물 획득!!<small>칼 ' + n + '개 생존 · ' + brTxt(x) + ' · 강냉이 ' + fmt(got) + '개</small>'; st.appendChild(sh); setTimeout(() => sh.remove(), 2400);
+      const sh = document.createElement('div'); sh.className = 'wl-shout win t-top br-winshout'; sh.innerHTML = '보물 획득!!<small>칼 ' + n + '개 생존 · 성공 보상 강냉이 ' + fmt(got) + '개</small>'; st.appendChild(sh); setTimeout(() => sh.remove(), 2400);
     }
-    if (s) s.innerHTML = '<b>보물 획득!</b> 칼 ' + n + '개를 모두 버텼어요 · <b>' + brTxt(x) + '</b> → 강냉이 <b>+' + fmt(got) + '</b>';
+    if (s) s.innerHTML = '<b>보물 획득!</b> 칼 ' + n + '개를 모두 버텼어요 · 성공 보상 강냉이 <b>+' + fmt(got) + '</b>';
     SFX.land('top'); SFX.fanfare(); restart(brEl('br-cab'), 'shake');
     const r = (st || document.body).getBoundingClientRect(); floatFx(); burst(['#FFD43B', '#FFFFFF', '#E8394A', '#FAB005'], 130, 13, r.left + r.width / 2, r.top + r.height * .5);
     rain(['#FFD43B', '#FAB005', '#FFF3BF', '#E8394A'], 160);
@@ -7454,10 +7454,11 @@ img, svg, video { max-width: 100%; }
   const bdRtp = m => bdMults(m).reduce((a, x, i) => a + bdP(m, i + 1) * x, 0);
   function bdSync(m) {
     const M = bdMults(m), c = num(m.cost); m.mults = M.slice();
-    m.prizes = M.map((x, i) => ({ g: i === 0 ? 'A' : 'B', name: (i + 1) + '번째에 해체 ×' + x, kind: 'kernel', val: Math.floor(c * x), cost: 0, w: Math.round(bdP(m, i + 1) * 10000) / 100 }));
-    m.top = '원샷 해체 ×' + M[0];
+    m.prizes = M.map((x, i) => ({ g: i === 0 ? 'A' : 'B', name: (i + 1) + '번째에 해체 · 성공 보상 ' + fmt(Math.floor(c * x)) + '개', kind: 'kernel', val: Math.floor(c * x), cost: 0, w: Math.round(bdP(m, i + 1) * 10000) / 100 }));
+    m.top = '원샷 해체 · 성공 보상 강냉이 ' + fmt(Math.floor(c * M[0])) + '개';
   }
-  const bdX = x => '×' + (+x).toFixed(2);
+  const bdMul = x => '×' + (+x).toFixed(2);
+  const bdX = x => { const bm = bombMachine(); return K + fmt(Math.floor(num(bm ? bm.cost : 0) * x)); };
 
   // ----- 가방 좌표계(460×440). 단자(뚜껑) → 릴(받침)
   const BD_CW = 460, BD_CH = 440, BD_JY = 170, BD_SY = 276, BD_PY = 346;
@@ -7539,7 +7540,7 @@ img, svg, video { max-width: 100%; }
     bdSync(m);
     const c = num(m.cost), W = bdW(m), M = bdMults(m);
     if (!BDF.on && !BDF.over) { BDF.W = W; BDF.perm = Array.from({ length: W }, (_, i) => i); BDF.tTot = bdSec(m); }
-    const rows = M.map((x, i) => '<tr><td>' + (i + 1) + '번째 선에서 해체</td><td class="num">' + slPctTxt(bdP(m, i + 1)) + '</td><td class="num">' + bdX(x) + '</td><td class="num">' + fmt(Math.floor(c * x)) + '개</td></tr>').join('');
+    const rows = M.map((x, i) => '<tr><td>' + (i + 1) + '번째 선에서 해체</td><td class="num">' + slPctTxt(bdP(m, i + 1)) + '</td><td class="num">강냉이 ' + fmt(Math.floor(c * x)) + '개</td></tr>').join('');
     const r = bdSpoolR(BDF.W);
     const spools = Array.from({ length: BDF.W }, (_, i) => { const p = BDF.perm[i], x = bdSX(BDF.W, p); return '<button type="button" class="bd-spool" data-bdw="' + i + '" style="left:' + bdPc(x, BD_CW) + ';top:' + bdPc(BD_SY, BD_CH) + ';width:' + bdPc(2 * r + 6, BD_CW) + '" aria-label="' + BD_NAME[i] + ' 선 자르기">' + bdSpoolSVG(i, r) + '</button>'; }).join('');
     return '<section class="bd-panel" aria-labelledby="bd-h"><div class="rc-wrap"><div class="bd-cab" id="bd-cab">' +
@@ -7553,7 +7554,7 @@ img, svg, video { max-width: 100%; }
           '<div class="bd-wires-wrap" id="bd-wwrap">' + bdWiresSVG(BDF.W, BDF.perm) + '</div>' +
           '<div class="bd-tags" id="bd-tags"></div>' +
           '<div class="bd-ctrl"><div class="bd-time"><span class="bd-seg" id="bd-seg">' + '<i></i>'.repeat(10) + '</span><b class="num" id="bd-tsec">' + bdSec(m) + '.0s</b></div>' +
-            '<div class="bd-multp" id="bd-mult"><small id="bd-ml">지금 해체</small><b class="num" id="bd-x">' + bdX(M[0]) + '</b></div>' +
+            '<div class="bd-multp" id="bd-mult"><small id="bd-ml">지금 해체하면</small><b class="num" id="bd-x">' + bdX(M[0]) + '</b></div>' +
             '<i class="bd-lamp" id="bd-lamp" aria-hidden="true"></i><button type="button" class="bd-red" id="bd-red" aria-label="해체 시작"><span>START</span></button></div>' +
           '<i class="bd-pliers" id="bd-pliers">' + BD_PLIERS + '</i>' +
         '</div>' +
@@ -7565,7 +7566,7 @@ img, svg, video { max-width: 100%; }
       '<aside class="cn-info"><h3 id="bd-h">' + m.name + ' <small class="qmeta">입장 ' + K + fmt(c) + '</small></h3>' +
         '<p>폭탄에 선이 <b>' + W + '개</b> 있어요. <b>해체 선 1개</b>, <b>폭발 선 1개</b>, 나머지는 빈 선이에요. 선을 하나씩 잘라 폭발 선보다 <b>해체 선을 먼저</b> 자르면 성공! <b>빨리 해체할수록</b> 배수가 커요.</p>' +
         '<ul><li>빈 선을 자르면 계속 진행하고, 다음 선의 제한시간은 2초씩 줄어요(최소 4초).</li><li>선마다 제한시간 ' + bdSec(m) + '초. 시간이 끝나면 남은 선 중 하나가 무작위로 잘려요.</li><li>선의 역할은 입장하는 순간 무작위로 정해지고, 어느 선을 고르든 확률은 같아요. 성공 확률은 50%예요.</li><li>평균 환원(RTP)은 ' + pct(bdRtp(m)) + '예요.</li></ul>' +
-        '<div class="cn-table-wrap"><table class="cn-table sl-paytable"><thead><tr><th>해체 시점</th><th>확률</th><th>배수</th><th>받는 강냉이</th></tr></thead><tbody>' + rows +
+        '<div class="cn-table-wrap"><table class="cn-table sl-paytable"><thead><tr><th>해체 시점</th><th>확률</th><th>성공 보상</th></tr></thead><tbody>' + rows +
         '<tr><td>폭발</td><td class="num">50%</td><td class="num">-</td><td class="num">0개</td></tr></tbody></table></div>' +
       '</aside></div></section>';
   }
@@ -7581,7 +7582,7 @@ img, svg, video { max-width: 100%; }
     const c = num(m.cost), M = bdMults(m), W = BDF.W, k = BDF.cuts;
     const x = M[Math.min(k, M.length - 1)];
     bdEl('bd-ml').textContent = BDF.over ? (BDF.lastWin ? '해체 보상' : '폭발') : '지금 해체';
-    bdEl('bd-x').textContent = BDF.over ? (BDF.lastWin ? '+' + fmt(BDF.lastWin) : '0') : bdX(x);
+    bdEl('bd-x').innerHTML = BDF.over ? (BDF.lastWin ? '+' + fmt(BDF.lastWin) : '0') : bdX(x);
     const go = bdEl('bd-go'), red = bdEl('bd-red');
     go.disabled = BDF.busy || BDF.on; red.disabled = go.disabled;
     go.classList.toggle('playing', BDF.on);
@@ -7594,7 +7595,7 @@ img, svg, video { max-width: 100%; }
     bdEl('bd-stage').classList.toggle('live', BDF.on);
     // 해체 기록 화면: 순서별 배수 + 자른 선 기록
     const log = bdEl('bd-log');
-    if (log) log.innerHTML = '<div class="bd-lh">해체 기록</div><div class="bd-lt"><span>순서</span><span>배수</span><span>확률</span></div>' +
+    if (log) log.innerHTML = '<div class="bd-lh">해체 기록</div><div class="bd-lt"><span>순서</span><span>성공 보상</span><span>확률</span></div>' +
       M.map((v, i) => '<div class="bd-lr' + (BDF.on && i === k ? ' next' : '') + (i < k ? ' past' : '') + (BDF.over && BDF.lastWin && i === k ? ' won' : '') + '"><span>' + (i + 1) + '</span><b>' + bdX(v) + '</b><span>' + Math.round(bdP(m, i + 1) * 100) + '%</span></div>').join('') +
       '<div class="bd-lcut"><small>자른 선</small>' + (BDF.log.length ? BDF.log.map(e => '<i style="--c:' + BD_COL[e.i][0] + '" class="r' + e.r + '"></i>').join('') : '<em>아직 없음</em>') + '</div>';
     const s = bdEl('bd-status');
@@ -7709,7 +7710,7 @@ img, svg, video { max-width: 100%; }
     const c = num(m.cost), j = BDF.cuts + 1, x = bdMults(m)[BDF.cuts], got = Math.floor(c * x);
     BDF.on = false; BDF.over = true; BDF.busy = false; BDF.lastWin = got;
     state.balance += got;
-    const p = { g: j === 1 ? 'A' : 'B', name: '폭탄 해체반 ' + j + '번째 해체 ' + bdX(x) + ' · ' + fmt(got) + '개', kind: 'kernel', val: got };
+    const p = { g: j === 1 ? 'A' : 'B', name: '폭탄 해체반 ' + j + '번째 해체 · 성공 보상 ' + fmt(got) + '개', kind: 'kernel', val: got };
     recordResult(p, m);
     if (j === 1) { state.feed.unshift({ g: 'A', item: '강냉이 ' + fmt(got) + '개', who: '나 · 폭탄 해체반 원샷 해체' }); renderFeed(true); }
     saveMe(); renderHUD(true);
@@ -7717,9 +7718,9 @@ img, svg, video { max-width: 100%; }
     bdLcd(bdFmt(leftSec), 'win'); if (led) led.classList.add('win'); if (lamp) lamp.classList.add('win');
     st.classList.add('saved');
     bdReveal();
-    const sh = document.createElement('div'); sh.className = 'wl-shout win t-' + (j === 1 ? 'top' : 'hi'); sh.innerHTML = (j === 1 ? '원샷 해체!!' : '해체 성공!') + '<small>' + j + '번째 선 · ' + bdX(x) + ' · 강냉이 ' + fmt(got) + '개</small>';
+    const sh = document.createElement('div'); sh.className = 'wl-shout win t-' + (j === 1 ? 'top' : 'hi'); sh.innerHTML = (j === 1 ? '원샷 해체!!' : '해체 성공!') + '<small>' + j + '번째 선 · 성공 보상 강냉이 ' + fmt(got) + '개</small>';
     st.appendChild(sh); setTimeout(() => sh.remove(), 2200);
-    if (s) s.innerHTML = '<b>' + BD_NAME[i] + ' 선</b>이 해체 선! ' + (Math.floor(leftSec * 10) / 10).toFixed(1) + '초 남기고 해체 성공 · <b>' + bdX(x) + '</b> → 강냉이 <b>+' + fmt(got) + '</b>';
+    if (s) s.innerHTML = '<b>' + BD_NAME[i] + ' 선</b>이 해체 선! ' + (Math.floor(leftSec * 10) / 10).toFixed(1) + '초 남기고 해체 성공 · 성공 보상 강냉이 <b>+' + fmt(got) + '</b>';
     SFX.land(j === 1 ? 'top' : 'hi'); if (j === 1) SFX.fanfare();
     const r = st.getBoundingClientRect(); floatFx(); burst(['#51CF66', '#FFFFFF', '#FFD43B', '#4D9DFF'], j === 1 ? 120 : 70, j === 1 ? 12 : 10, r.left + r.width / 2, r.top + r.height * .4);
     rain(['#51CF66', '#FFD43B', '#FFFFFF', '#4D9DFF'], j === 1 ? 160 : 80);
@@ -7760,7 +7761,7 @@ img, svg, video { max-width: 100%; }
   // =====================================================================
   // 냥냥 더비: 냥냥 레이스 캐릭터 5마리 경주. 한 마리를 골라 '1착(단승)' 또는 '3착 안(연승)'에 강냉이를 건다.
   // 순위는 출발 순간 우승 비중으로 정해지고(앞 순위부터 차례로 뽑기), 레이스는 그 순위에 맞춘 3D 중계 연출이다.
-  // 배당은 목표 RTP ÷ 맞힐 확률(0.1 단위 내림, 최소 ×1.0)로 자동 계산 → 어떤 선택이든 RTP가 목표 이하.
+  // 보상 배수는 목표 RTP ÷ 맞힐 확률(0.1 단위 내림, 최소 ×1.0)로 자동 계산 → 어떤 선택이든 RTP가 목표 이하.
   // 화면: 3D 카메라(출발 게이트 → 레일 옆 추적 → 높은 전경 → 마지막 직선 정면) · 진행 막대 · 스킬 카드 · 실시간 순위 · 중계
   const DY_DEF = [
     { name: '주황 고양이', body: '#FFDCC7', deep: '#E8590C', style: 1, w: 35 }, { name: '갈색 강아지', body: '#FBD3DB', deep: '#C2255C', style: 0, w: 25 },
@@ -7796,11 +7797,12 @@ img, svg, video { max-width: 100%; }
   const dyMaxRtp = m => Math.max(0, ...dyBoard(m).flatMap(b => [b.pw * b.win, b.p3 * b.show]));
   const dyAvgRtp = m => { const X = dyBoard(m).flatMap(b => [b.pw * b.win, b.p3 * b.show]); return X.length ? X.reduce((a, b) => a + b, 0) / X.length : 0; };
   const dyMul = v => '×' + (+Number(v).toFixed(1));
+  const dyRw = (v, bet) => K + fmt(Math.floor((bet == null ? DRB.bet : bet) * v));
   const dyBets = m => { const c = num(m.cost), mx = Math.max(c, num(m.maxBet) || c * 10); return [1, 3, 5, 10].map(k => c * k).filter(v => v <= mx); };
   function dySync(m) {
     const B = dyBoard(m); m.runners = B.map(b => ({ name: b.name, style: b.style, w: b.w }));
-    m.prizes = B.map(b => ({ g: b.win >= 10 ? 'S' : b.win >= 5 ? 'A' : b.win >= 3 ? 'B' : 'C', name: b.name + ' 1착 ' + dyMul(b.win), kind: 'kernel', val: Math.floor(num(m.cost) * b.win), cost: 0, w: +(b.pw * 100).toFixed(2) }));
-    const top = B.reduce((x, b) => b.win > x.win ? b : x, B[0]); m.top = top.name + ' 1착 ' + dyMul(top.win);
+    m.prizes = B.map(b => ({ g: b.win >= 10 ? 'S' : b.win >= 5 ? 'A' : b.win >= 3 ? 'B' : 'C', name: b.name + ' 1착 · 성공 보상 ' + fmt(Math.floor(num(m.cost) * b.win)) + '개', kind: 'kernel', val: Math.floor(num(m.cost) * b.win), cost: 0, w: +(b.pw * 100).toFixed(2) }));
+    const top = B.reduce((x, b) => b.win > x.win ? b : x, B[0]); m.top = top.name + ' 1착 · 성공 보상 강냉이 ' + fmt(Math.floor(num(m.cost) * top.win)) + '개';
   }
   function dyOrder(m) {
     const w = dyRunners(m).map(r => r.w), left = w.map((_, i) => i), order = [];
@@ -8087,8 +8089,8 @@ img, svg, video { max-width: 100%; }
     dySync(m);
     const B = dyBoard(m), bets = dyBets(m); if (!bets.includes(DRB.bet)) DRB.bet = bets[0];
     const pop = B.slice().sort((a, b) => b.pw - a.pw).map(b => b.i);
-    const cards = B.map(b => '<button type="button" class="dy-card" data-dyp="' + b.i + '" aria-pressed="' + (DRB.pick === b.i) + '"><span class="dy-gate" style="--cap:' + DY_CAP[b.i] + '">' + (b.i + 1) + '</span>' + dyFace(b.i) + '<span class="dy-cn"><b>' + b.name + '</b><small>' + DY_STYLE[b.style] + ' · ' + (pop.indexOf(b.i) + 1) + '번 인기</small></span><span class="dy-odds"><b>' + dyMul(b.win) + '</b><small>3착 ' + dyMul(b.show) + '</small></span></button>').join('');
-    const rows = B.map(b => '<tr><td>' + (b.i + 1) + '번 ' + b.name + '</td><td class="num">' + slPctTxt(b.pw) + '</td><td class="num">' + dyMul(b.win) + '</td><td class="num">' + slPctTxt(b.p3) + '</td><td class="num">' + dyMul(b.show) + '</td></tr>').join('');
+    const cards = B.map(b => '<button type="button" class="dy-card" data-dyp="' + b.i + '" aria-pressed="' + (DRB.pick === b.i) + '"><span class="dy-gate" style="--cap:' + DY_CAP[b.i] + '">' + (b.i + 1) + '</span>' + dyFace(b.i) + '<span class="dy-cn"><b>' + b.name + '</b><small>' + DY_STYLE[b.style] + ' · ' + (pop.indexOf(b.i) + 1) + '번 인기</small></span><span class="dy-odds" data-dyw="' + b.win + '" data-dys="' + b.show + '"><b>' + dyRw(b.win) + '</b><small>3착 안 ' + dyRw(b.show) + '</small></span></button>').join('');
+    const rows = B.map(b => '<tr><td>' + (b.i + 1) + '번 ' + b.name + '</td><td class="num">' + slPctTxt(b.pw) + '</td><td class="num">' + dyRw(b.win, num(m.cost)) + '</td><td class="num">' + slPctTxt(b.p3) + '</td><td class="num">' + dyRw(b.show, num(m.cost)) + '</td></tr>').join('');
     return '<section class="dy-panel" aria-labelledby="dy-h"><div class="rc-wrap">' +
       '<div class="dy-cab" id="dy-cab">' +
         '<div class="dy-stage" id="dy-stage"><canvas id="dy-cv" aria-label="' + m.name + ' 중계 화면"></canvas>' +
@@ -8100,16 +8102,16 @@ img, svg, video { max-width: 100%; }
           '<div class="dy-finish" id="dy-finish" hidden></div>' +
         '</div>' +
         '<div class="dy-cards" id="dy-cards" role="group" aria-label="출전 냥이">' + cards + '</div>' +
-        '<div class="dy-opts"><div class="dy-type" role="group" aria-label="베팅 종류"><button type="button" data-dyt="win" aria-pressed="' + (DRB.type === 'win') + '">1착 맞히기</button><button type="button" data-dyt="show" aria-pressed="' + (DRB.type === 'show') + '">3착 안</button></div>' +
-          '<div class="dy-bets" role="group" aria-label="베팅 강냉이">' + bets.map(v => '<button type="button" data-dyb="' + v + '" aria-pressed="' + (DRB.bet === v) + '">' + K + fmt(v) + '</button>').join('') + '</div></div>' +
+        '<div class="dy-opts"><div class="dy-type" role="group" aria-label="맞히기 종류"><button type="button" data-dyt="win" aria-pressed="' + (DRB.type === 'win') + '">1착 맞히기</button><button type="button" data-dyt="show" aria-pressed="' + (DRB.type === 'show') + '">3착 안</button></div>' +
+          '<div class="dy-bets" role="group" aria-label="참가비 강냉이">' + bets.map(v => '<button type="button" data-dyb="' + v + '" aria-pressed="' + (DRB.bet === v) + '">' + K + fmt(v) + '</button>').join('') + '</div></div>' +
         '<button class="sl-btn dy-go" type="button" id="dy-go"></button>' +
         '<div class="sl-status" id="dy-status" aria-live="polite"></div>' +
       '</div>' +
       '<aside class="cn-info"><h3 id="dy-h">' + m.name + ' <small class="qmeta">' + K + fmt(num(m.cost)) + '부터</small></h3>' +
-        '<p>냥냥 레이스 친구들 ' + DY_N + '마리가 1600m를 달려요. 응원할 선수를 골라 <b>1착 맞히기</b> 또는 <b>3착 안</b>에 강냉이를 걸면, 맞혔을 때 건 강냉이 × 배당을 받아요.</p>' +
-        '<ul><li>순위는 출발 순간 각 냥이의 우승 비중대로 정해지고, 레이스 중계는 그 결과에 맞춘 연출이에요. 각질(도주·선행·선입·추입)에 따라 달리는 모습만 달라져요.</li><li>배당은 맞힐 확률로 자동 계산돼요. 어느 냥이·어느 베팅이든 평균 환원(RTP)은 최대 ' + pct(dyMaxRtp(m)) + '이에요.</li><li>1·2착이 접전이면 사진 판정 슬로모션이 나와요.</li></ul>' +
+        '<p>냥냥 레이스 친구들 ' + DY_N + '마리가 1600m를 달려요. 응원할 선수를 골라 <b>1착 맞히기</b> 또는 <b>3착 안</b>에 참가비를 내고 참여해요. 맞히면 선수마다 정해진 <b>성공 보상</b>을 받고, 못 맞히면 참가비가 소멸돼요.</p>' +
+        '<ul><li>순위는 출발 순간 각 냥이의 우승 비중대로 정해지고, 레이스 중계는 그 결과에 맞춘 연출이에요. 각질(도주·선행·선입·추입)에 따라 달리는 모습만 달라져요.</li><li>성공 보상은 맞힐 확률로 자동 계산돼요. 어느 냥이·어느 선택이든 평균 환원(RTP)은 최대 ' + pct(dyMaxRtp(m)) + '이에요.</li><li>1·2착이 접전이면 사진 판정 슬로모션이 나와요.</li></ul>' +
         '<p class="dy-credit">BGM: “Banana Track” by skrjablin · CC0 (OpenGameArt) · 효과음을 켜면 레이스 중에 재생돼요.</p>' +
-        '<div class="cn-table-wrap"><table class="cn-table sl-paytable"><thead><tr><th>냥이</th><th>1착 확률</th><th>1착 배당</th><th>3착 안 확률</th><th>3착 배당</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<div class="cn-table-wrap"><table class="cn-table sl-paytable"><thead><tr><th>냥이</th><th>1착 확률</th><th>1착 성공 보상 (최소 참가비)</th><th>3착 안 확률</th><th>3착 안 성공 보상 (최소 참가비)</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       '</aside></div></section>';
   }
   const dyMWc = new Map();
@@ -8180,7 +8182,7 @@ img, svg, video { max-width: 100%; }
       });
   }
   // ===== 카트 서킷 스테이지: 마리오카트처럼 내 응원 선수의 카트 바로 뒤에 카메라를 고정한 의사 3D 레이스 =====
-  // 순위·배당·정산은 경마장 스테이지와 같다(같은 시뮬레이션). 화면만 굽은 도로 + 언덕 + 카트 뒷모습으로 그린다.
+  // 순위·보상 배수·정산은 경마장 스테이지와 같다(같은 시뮬레이션). 화면만 굽은 도로 + 언덕 + 카트 뒷모습으로 그린다.
   // ----- 트랙 전체 모양(첨부 이미지 윤곽): 시계 방향 폐곡선 한 바퀴. 출발·결승선은 왼쪽 직선, 위로 출발
   const KTP = (() => {
     const C = [[75, 42], [110, 32], [150, 28], [178, 37], [190, 50], [178, 62], [158, 68], [151, 80], [165, 93], [195, 97], [212, 112], [217, 142], [215, 180], [210, 212], [196, 230], [160, 236], [125, 233], [105, 222], [96, 206], [80, 198], [60, 188], [48, 165], [45, 130], [50, 95], [60, 62]].map(([x, y]) => [x * 5, y * 5]);
@@ -8988,7 +8990,7 @@ img, svg, video { max-width: 100%; }
     dyEl('dy-stage').classList.add('live');
     SFX.go ? SFX.go() : SFX.whoosh(); dyBgm(true);
     if (DRB.stage === 'kart') DRB.sim.cd = 3;
-    const st = dyEl('dy-status'); if (st) st.innerHTML = '<b>' + (DRB.pick + 1) + '번 ' + DY_DEF[DRB.pick].name + '</b> ' + (DRB.type === 'win' ? '1착' : '3착 안') + '에 ' + fmt(bet) + ' 걸었어요 · 배당 ' + dyMul(DRB.placed.odds);
+    const st = dyEl('dy-status'); if (st) st.innerHTML = '<b>' + (DRB.pick + 1) + '번 ' + DY_DEF[DRB.pick].name + '</b> ' + (DRB.type === 'win' ? '1착' : '3착 안') + '에 참가비 ' + fmt(bet) + '개로 참여했어요 · 성공 보상 강냉이 ' + fmt(Math.floor(bet * DRB.placed.odds)) + '개';
     dyUI(); dyLoop();
   }
   function dyFinish() {
@@ -8996,15 +8998,15 @@ img, svg, video { max-width: 100%; }
     const P = DRB.placed, rk = S.rank[P.pick] + 1, hit = P.type === 'win' ? rk === 1 : rk <= 3, got = hit ? Math.floor(P.bet * P.odds) : 0;
     DRB.on = false; DRB.last = { rk, hit, got };
     if (got) state.balance += got;
-    recordResult(hit ? { g: P.odds >= 10 ? 'S' : P.odds >= 5 ? 'A' : P.odds >= 2 ? 'B' : 'C', name: m.name + ' ' + DY_DEF[P.pick].name + ' ' + (P.type === 'win' ? '1착' : '3착 안') + ' ' + dyMul(P.odds) + ' · ' + fmt(got) + '개', kind: 'kernel', val: got } : { g: 'C', name: m.name + ' ' + DY_DEF[P.pick].name + ' ' + rk + '착', kind: 'kernel', val: 0 }, m);
+    recordResult(hit ? { g: P.odds >= 10 ? 'S' : P.odds >= 5 ? 'A' : P.odds >= 2 ? 'B' : 'C', name: m.name + ' ' + DY_DEF[P.pick].name + ' ' + (P.type === 'win' ? '1착' : '3착 안') + ' 성공 · 성공 보상 ' + fmt(got) + '개', kind: 'kernel', val: got } : { g: 'C', name: m.name + ' ' + DY_DEF[P.pick].name + ' ' + rk + '착', kind: 'kernel', val: 0 }, m);
     if (hit && P.odds >= 5) { state.feed.unshift({ g: P.odds >= 10 ? 'S' : 'A', item: '강냉이 ' + fmt(got) + '개', who: '나 · ' + m.name + ' ' + DY_DEF[P.pick].name + ' ' + (P.type === 'win' ? '1착' : '3착 안') }); renderFeed(true); }
     saveMe(); renderHUD(true);
     const w = S.order[0], fin = dyEl('dy-finish'), st = dyEl('dy-stage');
     const rv = dyEl('dy-review'); if (rv) rv.hidden = true; st.classList.remove('review', 'slowmo');
     if (fin) {
-      fin.innerHTML = '<div class="dy-fgot ' + (hit ? 'hit' : 'miss') + '"><small>획득한 강냉이</small><div class="dy-fgv">' + K + '<b class="num" id="dy-fgn">' + (hit ? '+0' : '0') + '</b></div><span>' + (hit ? fmt(P.bet) + '개 베팅 · ' + dyMul(P.odds) + ' 적중' : fmt(P.bet) + '개 베팅 · 이번엔 획득 없음') + '</span></div><div class="dy-fhead"><small>' + (S.close ? (DRB.stage === 'kart' ? '포토 피니시 결과 · ' : '비디오 판독 결과 · ') + (S.margin || '코 차이') : '1착') + '</small><b>' + (w + 1) + '번 ' + DY_DEF[w].name + '!</b></div>' +
+      fin.innerHTML = '<div class="dy-fgot ' + (hit ? 'hit' : 'miss') + '"><small>획득한 강냉이</small><div class="dy-fgv">' + K + '<b class="num" id="dy-fgn">' + (hit ? '+0' : '0') + '</b></div><span>' + (hit ? '참가비 ' + fmt(P.bet) + '개 · 맞히기 성공' : '참가비 ' + fmt(P.bet) + '개 · 이번엔 획득 없음') + '</span></div><div class="dy-fhead"><small>' + (S.close ? (DRB.stage === 'kart' ? '포토 피니시 결과 · ' : '비디오 판독 결과 · ') + (S.margin || '코 차이') : '1착') + '</small><b>' + (w + 1) + '번 ' + DY_DEF[w].name + '!</b></div>' +
         '<ol class="dy-podium">' + S.order.slice(0, 3).map((ri, k) => '<li class="' + (ri === P.pick ? 'me' : '') + '"><em>' + (k + 1) + '착</em>' + dyFace(ri) + '<span>' + (ri + 1) + '번 ' + DY_DEF[ri].name + '</span></li>').join('') + '</ol>' +
-        '<div class="dy-fme ' + (hit ? 'hit' : 'miss') + '">' + (hit ? '적중! ' + DY_DEF[P.pick].name + ' ' + rk + '착 · ' + dyMul(P.odds) + ' → 강냉이 +' + fmt(got) : DY_DEF[P.pick].name + ' ' + rk + '착… 다음엔 꼭!') + '</div>';
+        '<div class="dy-fme ' + (hit ? 'hit' : 'miss') + '">' + (hit ? '성공! ' + DY_DEF[P.pick].name + ' ' + rk + '착 · 성공 보상 강냉이 +' + fmt(got) : DY_DEF[P.pick].name + ' ' + rk + '착… 다음엔 꼭!') + '</div>';
       fin.hidden = false; restart(fin, 'show');
       if (hit) { const el = dyEl('dy-fgn'), t0 = Date.now(), D = 1100; clearInterval(DRB.fgT); DRB.fgT = setInterval(() => { const k = Math.min(1, (Date.now() - t0) / D), e = 1 - Math.pow(1 - k, 3); if (el) el.textContent = '+' + fmt(Math.round(got * e)); if (k >= 1) { clearInterval(DRB.fgT); if (el) el.parentNode.classList.add('done'); } }, 30); }
     }
@@ -9020,12 +9022,13 @@ img, svg, video { max-width: 100%; }
     const m = derbyMachine(); if (!m || !dyEl('dy-go')) return;
     const B = dyBoard(m), b = B[DRB.pick], odds = DRB.type === 'win' ? b.win : b.show;
     const go = dyEl('dy-go'); go.disabled = DRB.on;
-    go.innerHTML = DRB.on ? '레이스 중…' : (DRB.last ? '다시 출발 ' : '출발! ') + '<span class="num">' + (DRB.pick + 1) + '번 ' + b.name + ' · ' + (DRB.type === 'win' ? '1착' : '3착 안') + ' ' + dyMul(odds) + ' · ' + K + fmt(DRB.bet) + ' → 최대 ' + fmt(Math.floor(DRB.bet * odds)) + '</span>';
+    go.innerHTML = DRB.on ? '레이스 중…' : (DRB.last ? '다시 출발 ' : '출발! ') + '<span class="num">' + (DRB.pick + 1) + '번 ' + b.name + ' · ' + (DRB.type === 'win' ? '1착' : '3착 안') + ' · 참가비 ' + K + fmt(DRB.bet) + ' → 성공 보상 ' + fmt(Math.floor(DRB.bet * odds)) + '</span>';
+    document.querySelectorAll('.dy-odds[data-dyw]').forEach(o => { o.querySelector('b').innerHTML = dyRw(+o.dataset.dyw); o.querySelector('small').innerHTML = '3착 안 ' + dyRw(+o.dataset.dys); });
     document.querySelectorAll('.dy-card').forEach(c => { c.setAttribute('aria-pressed', String(Number(c.dataset.dyp) === DRB.pick)); c.disabled = DRB.on; });
     document.querySelectorAll('[data-dyt]').forEach(c => { c.setAttribute('aria-pressed', String(c.dataset.dyt === DRB.type)); c.disabled = DRB.on; });
     document.querySelectorAll('[data-dyb]').forEach(c => { c.setAttribute('aria-pressed', String(Number(c.dataset.dyb) === DRB.bet)); c.disabled = DRB.on; });
     document.querySelectorAll('[data-dyg]').forEach(c => { c.disabled = DRB.on; });
-    const s = dyEl('dy-status'); if (s && !DRB.on && !DRB.last) s.innerHTML = '응원할 냥이와 베팅을 고르고 <b>출발!</b>을 눌러 주세요';
+    const s = dyEl('dy-status'); if (s && !DRB.on && !DRB.last) s.innerHTML = '응원할 냥이와 참가비를 고르고 <b>출발!</b>을 눌러 주세요';
   }
   function dyInit() {
     dyPrep();
@@ -9052,7 +9055,7 @@ img, svg, video { max-width: 100%; }
   const SG = { on: false, phase: 'idle', left: 0, shots: 0, cat: null, drag: null, gourd: null, parts: [], pops: [], trail: [], raf: 0, last: 0, t: 0, res: null, img: null, msg: '' };
   const slingMachine = () => machines.find(m => m.mode === 'sling');
   function sgSync(m) {
-    if (m.sv !== 3 || !Array.isArray(m.tiers) || !m.tiers.length) { m.tiers = [{ name: '팝콘 한 줌', v: 6, p: 50, pg: 20 }, { name: '팝콘 한 봉', v: 11, p: 28, pg: 30 }, { name: '팝콘 한 통', v: 20, p: 15, pg: 30 }, { name: '황금 팝콘', v: 40, p: 5.5, pg: 15 }, { name: '대박 팝콘', v: 85, p: 1.5, pg: 5 }]; m.sv = 3; m.goldP = 15; }   // v3: 황금 박(상위 보상 확률↑)
+    if (m.sv !== 3 || !Array.isArray(m.tiers) || !m.tiers.length) { m.tiers = [{ name: '팝콘 한 줌', v: 6, p: 50, pg: 20 }, { name: '팝콘 한 봉', v: 11, p: 28, pg: 30 }, { name: '팝콘 한 통', v: 20, p: 15, pg: 30 }, { name: '황금 팝콘', v: 40, p: 5.5, pg: 15 }, { name: '왕 팝콘', v: 85, p: 1.5, pg: 5 }]; m.sv = 3; m.goldP = 15; }   // v3: 황금 박(상위 보상 확률↑)
     if (m.goldP == null) m.goldP = 15; m.tiers.forEach(t => { if (t.pg == null) t.pg = t.p; });
     if (!(num(m.shots) >= 1)) m.shots = 3;
   }
@@ -9203,7 +9206,7 @@ img, svg, video { max-width: 100%; }
     if (fx) {   // 3겹 충격파 + 펑! 글자
       [0, .1, .2].forEach((d, k) => { const a = (fa - d) / .55; if (a < 0 || a > 1) return; ctx.strokeStyle = k === 1 ? 'rgba(255,255,255,' + (1 - a) + ')' : 'rgba(255,' + (k ? 146 : 212) + ',' + (k ? 43 : 59) + ',' + (1 - a) + ')'; ctx.lineWidth = (9 - k * 2) * (1 - a) + 1; ctx.beginPath(); ctx.arc(fx.x, fx.y, fx.r * (1.2 + a * (3.2 + k)), 0, 7); ctx.stroke(); });
       if (fa < .35) { const g2 = ctx.createRadialGradient(fx.x, fx.y, 0, fx.x, fx.y, fx.r * 3); g2.addColorStop(0, 'rgba(255,255,255,' + (1 - fa / .35) + ')'); g2.addColorStop(1, 'rgba(255,240,180,0)'); ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(fx.x, fx.y, fx.r * 3, 0, 7); ctx.fill(); }
-      if (fa < 1.2) { const a = fa / 1.2, sc = fa < .15 ? .4 + fa / .15 * .9 : 1.3 - Math.min(.3, (fa - .15) * .6), fs = Math.max(26, fx.r * 2.2); ctx.save(); ctx.globalAlpha = a > .75 ? (1 - a) / .25 : 1; ctx.translate(fx.x, Math.max(62 + fs * .5, fx.y - fx.r * 2.4 - a * 18)); ctx.rotate(-.12); ctx.scale(sc, sc); ctx.font = '900 ' + fs.toFixed(0) + 'px "Noto Sans KR", Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = fs * .22; ctx.strokeStyle = '#C92A2A'; const tx = fx.big ? '대박!' : '펑!'; ctx.strokeText(tx, 0, 0); ctx.fillStyle = fx.big ? '#FFE066' : '#FFFFFF'; ctx.fillText(tx, 0, 0); ctx.restore(); }
+      if (fa < 1.2) { const a = fa / 1.2, sc = fa < .15 ? .4 + fa / .15 * .9 : 1.3 - Math.min(.3, (fa - .15) * .6), fs = Math.max(26, fx.r * 2.2); ctx.save(); ctx.globalAlpha = a > .75 ? (1 - a) / .25 : 1; ctx.translate(fx.x, Math.max(62 + fs * .5, fx.y - fx.r * 2.4 - a * 18)); ctx.rotate(-.12); ctx.scale(sc, sc); ctx.font = '900 ' + fs.toFixed(0) + 'px "Noto Sans KR", Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = fs * .22; ctx.strokeStyle = '#C92A2A'; const tx = fx.big ? '최고!' : '펑!'; ctx.strokeText(tx, 0, 0); ctx.fillStyle = fx.big ? '#FFE066' : '#FFFFFF'; ctx.fillText(tx, 0, 0); ctx.restore(); }
     }
     (SG.gains || []).forEach(q => { const a = (t - q.t) / 1.6; if (a > 1) return; const fs = q.big ? 22 : 17; ctx.save(); ctx.globalAlpha = a > .7 ? (1 - a) / .3 : 1; ctx.font = '900 ' + fs + 'px "Noto Sans KR", Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(122,29,0,.85)'; const y = q.y - a * 26; ctx.strokeText(q.txt, q.x, y); ctx.fillStyle = q.big ? '#FFE066' : '#FFFFFF'; ctx.fillText(q.txt, q.x, y); ctx.restore(); });
     ctx.restore();   // 월드 끝
@@ -9352,7 +9355,7 @@ img, svg, video { max-width: 100%; }
   const hopMachine = () => machines.find(m => m.mode === 'hop');
   function hpSync(m) {
     m.forks = Math.min(8, Math.max(1, Math.round(num(m.forks) || 5)));
-    if (m.hv !== 2 || !Array.isArray(m.tiers) || !m.tiers.length) { m.tiers = [{ name: '팝콘 한 줌', v: 7, p: 50 }, { name: '팝콘 한 봉', v: 12, p: 28 }, { name: '팝콘 한 통', v: 22, p: 15 }, { name: '황금 팝콘', v: 45, p: 5.5 }, { name: '대박 팝콘', v: 95, p: 1.5 }]; m.hv = 2; delete m.pay; }   // v2: 가짜 돌 없음, 체크포인트 상자
+    if (m.hv !== 2 || !Array.isArray(m.tiers) || !m.tiers.length) { m.tiers = [{ name: '팝콘 한 줌', v: 7, p: 50 }, { name: '팝콘 한 봉', v: 12, p: 28 }, { name: '팝콘 한 통', v: 22, p: 15 }, { name: '황금 팝콘', v: 45, p: 5.5 }, { name: '왕 팝콘', v: 95, p: 1.5 }]; m.hv = 2; delete m.pay; }   // v2: 가짜 돌 없음, 체크포인트 상자
   }
   const hpBoxes = m => num(m.forks) + 1;   // 체크포인트 + 완주 상자
   const hpRtp = m => { hpSync(m); const c = num(m.cost); return c ? hpBoxes(m) * m.tiers.reduce((a, t) => a + num(t.p) / 100 * num(t.v), 0) / c : 0; };   // 최대 RTP = 끝까지 완주할 때
@@ -9564,7 +9567,7 @@ img, svg, video { max-width: 100%; }
   // 명중은 실력이라 RTP = 캔 기대 환원(맞혔을 때) × (예산 기준 명중 수 ÷ 탄 수). 기본은 6발 모두 맞혀도 목표 RTP
   // =====================================================================
   const AR_DEF_CANS = [
-    { id: 'gold', name: '황금 캔', kind: '대박형', color: '#F5B800', band: '#FFE066', mark: '★', rate: 15, mults: [20, 5, 1, 0.3, 0], probs: [1.8, 6, 13, 20, 59.2] },
+    { id: 'gold', name: '황금 캔', kind: '고보상형', color: '#F5B800', band: '#FFE066', mark: '★', rate: 15, mults: [20, 5, 1, 0.3, 0], probs: [1.8, 6, 13, 20, 59.2] },
     { id: 'silver', name: '은빛 캔', kind: '도전형', color: '#ADB5BD', band: '#4DABF7', mark: 'S', rate: 35, mults: [5, 2, 1, 0.5, 0], probs: [5, 12, 20, 32, 31] },
     { id: 'tin', name: '보통 캔', kind: '안정형', color: '#CED4DA', band: '#51CF66', mark: 'T', rate: 50, mults: [2, 1, 0.7, 0.5, 0], probs: [6, 40, 31, 22.6, 0.4] }
   ];
@@ -9756,7 +9759,7 @@ img, svg, video { max-width: 100%; }
     if (tier === 'top') {
       burst(['#FF4D4F', '#FFE07A', '#FFFFFF', '#FF8FB1'], 100, 12, cx, cy); burst(['#FFFFFF', '#FFF4D6'], 30, 9, cx, cy, 'p');
       rain(['#FFC64E', '#FF8FB1', '#7CD992', '#519CFF', '#FFFFFF'], 130); restart(st, 'gs-shake');
-      const bn = document.createElement('div'); bn.className = 'gs-banner'; bn.innerHTML = 'JACKPOT! ' + pkMulText(mul) + '<small>' + c.name + ' · 강냉이 ' + fmt(got) + '개</small>';
+      const bn = document.createElement('div'); bn.className = 'gs-banner'; bn.innerHTML = '최고 보상 성공!<small>' + c.name + ' · 성공 보상 강냉이 ' + fmt(got) + '개</small>';
       st.appendChild(bn); setTimeout(() => bn.remove(), 1800);
     }
   }
@@ -10135,8 +10138,8 @@ img, svg, video { max-width: 100%; }
     if (m.mode === 'runner') return '문 점수는 직접 정해요';
     if (m.mode === 'slot') return '배수는 직접 정해요';
     if (m.mode === 'gslot') return '상품 머신은 수량으로 관리해요';
-    if (m.mode === 'race') return '배당은 직접 정해요';
-    if (m.mode === 'derby') return '배당은 목표 RTP로 자동 계산돼요';
+    if (m.mode === 'race') return '보상 배수는 직접 정해요';
+    if (m.mode === 'derby') return '보상 배수는 목표 RTP로 자동 계산돼요';
     if (m.mode === 'sling') return '박이 터질 때 보상표 확률대로 지급돼요';
     if (m.mode === 'hop') return '체크포인트마다·완주 때 팝콘 상자를 열어요';
     if (m.mode === 'fish') return '배수·확률은 직접 정해요';
@@ -10219,8 +10222,8 @@ img, svg, video { max-width: 100%; }
       if (!m.tiers.every(t => num(t.v) >= 0 && num(t.p) >= 0)) errs.push(m.name + ': 보상과 확률은 0 이상이어야 해요.');
     });
     draft.machines.filter(m => m.mode === 'derby').forEach(m => {
-      if (!(num(m.cost) >= 1)) errs.push(m.name + ': 최소 베팅은 1 이상이어야 해요.');
-      if (!(num(m.maxBet) >= num(m.cost))) errs.push(m.name + ': 최대 베팅은 최소 베팅 이상이어야 해요.');
+      if (!(num(m.cost) >= 1)) errs.push(m.name + ': 최소 참가비은 1 이상이어야 해요.');
+      if (!(num(m.maxBet) >= num(m.cost))) errs.push(m.name + ': 최대 참가비은 최소 참가비 이상이어야 해요.');
       if (!(num(m.rtp) >= 50 && num(m.rtp) <= 99)) errs.push(m.name + ': 목표 RTP는 50~99%예요.');
       if (!(dyRunners(m).every(r => r.w > 0))) errs.push(m.name + ': 모든 냥이의 우승 비중은 0보다 커야 해요.');
     });
@@ -10369,7 +10372,7 @@ img, svg, video { max-width: 100%; }
     const errs = validate();
     gsSyncAll(config);   // 상품 슬롯의 상품 목록은 직소 퍼즐에서 파생되므로 비교 전에 맞춘다
     config.machines.filter(m => m.mode === 'fish').forEach(fsSync);   // 예전 미끼 3종 설정은 단일 입장권으로
-    config.machines.filter(m => m.mode === 'derby').forEach(dySync); draft.machines.filter(m => m.mode === 'derby').forEach(dySync);   // 냥냥 더비 배당·보상은 비중에서 파생
+    config.machines.filter(m => m.mode === 'derby').forEach(dySync); draft.machines.filter(m => m.mode === 'derby').forEach(dySync);   // 냥냥 더비 보상 배수·보상은 비중에서 파생
     config.machines.filter(m => m.mode === 'bomb').forEach(bdSync); draft.machines.filter(m => m.mode === 'bomb').forEach(bdSync);   // 폭탄 해체반 배수표 길이·보상은 선 개수에서 파생
     config.machines.filter(m => m.mode === 'pirate').forEach(brSync); draft.machines.filter(m => m.mode === 'pirate').forEach(brSync);   // 해적 통 룰렛 배수표는 설정값에서 파생
     config.machines.filter(m => m.mode === 'scratch').forEach(ltSync); draft.machines.filter(m => m.mode === 'scratch').forEach(ltSync);   // 스크래치 기프티콘 = 직소 퍼즐 상품
@@ -10793,19 +10796,19 @@ img, svg, video { max-width: 100%; }
     return true;
   }
 
-  // ----- 냥냥 레이스 관리: 캐릭터별 우승 비중·1등 배당·3위 안 배당 -----
+  // ----- 냥냥 레이스 관리: 캐릭터별 우승 비중·1등 보상 배수·3위 안 보상 배수 -----
   const rcDraft = () => draft.machines.find(m => m.mode === 'race');
   function renderRaceAdmin() {
     const m = rcDraft(); if (!m || !rcEl('rc-fields')) return;
     slStyle(); rcSync(m);
     const fld = (id, label, key, unit, step) => '<div class="field"><label for="' + id + '">' + label + '</label><div class="input-unit"><input class="input num" id="' + id + '" type="number" min="0" step="' + step + '" data-rcf="' + key + '" value="' + num(m[key]) + '"><span>' + unit + '</span></div></div>';
     $('rc-fields').innerHTML = fld('rc-cost', '최소 응원 강냉이', 'cost', '강냉이', 10) + fld('rc-max', '최대 응원 강냉이', 'maxBet', '강냉이', 10) + fld('rc-demand', '월 예상 강냉이 소진', 'demand', '강냉이', 1);
-    $('rc-t').innerHTML = '<thead><tr><th>캐릭터</th><th class="w-num">우승 비중</th><th class="r">1등 확률</th><th class="w-num">1등 배당</th><th class="r">1등 RTP</th><th class="r">3위 안 확률</th><th class="w-num">3위 안 배당</th><th class="r">3위 안 RTP</th></tr></thead><tbody>' +
+    $('rc-t').innerHTML = '<thead><tr><th>캐릭터</th><th class="w-num">우승 비중</th><th class="r">1등 확률</th><th class="w-num">1등 보상 배수</th><th class="r">1등 RTP</th><th class="r">3위 안 확률</th><th class="w-num">3위 안 보상 배수</th><th class="r">3위 안 RTP</th></tr></thead><tbody>' +
       m.runners.map((r, i) => '<tr><td><div style="display:flex;align-items:center;gap:4px"><i class="sl-thumb slc' + i + '" aria-hidden="true"></i><input class="input sm" type="text" data-rcn="' + i + '" value="' + slEsc(r.name) + '" aria-label="캐릭터 ' + (i + 1) + ' 이름"></div></td>' +
         '<td><input class="input sm num" type="number" min="0" step="1" data-rcw="' + i + '" value="' + r.w + '" aria-label="' + slEsc(r.name) + ' 우승 비중"></td><td class="r num" data-rcq="' + i + '"></td>' +
-        '<td><div class="input-unit"><input class="input sm num" type="number" min="0" step="0.05" data-rco="' + i + '" value="' + r.win + '" aria-label="' + slEsc(r.name) + ' 1등 배당"><span>배</span></div></td><td class="r num" data-rcrw="' + i + '"></td>' +
+        '<td><div class="input-unit"><input class="input sm num" type="number" min="0" step="0.05" data-rco="' + i + '" value="' + r.win + '" aria-label="' + slEsc(r.name) + ' 1등 보상 배수"><span>배</span></div></td><td class="r num" data-rcrw="' + i + '"></td>' +
         '<td class="r num" data-rc3="' + i + '"></td>' +
-        '<td><div class="input-unit"><input class="input sm num" type="number" min="0" step="0.05" data-rcs="' + i + '" value="' + r.show + '" aria-label="' + slEsc(r.name) + ' 3위 안 배당"><span>배</span></div></td><td class="r num" data-rcrs="' + i + '"></td></tr>').join('') + '</tbody>';
+        '<td><div class="input-unit"><input class="input sm num" type="number" min="0" step="0.05" data-rcs="' + i + '" value="' + r.show + '" aria-label="' + slEsc(r.name) + ' 3위 안 보상 배수"><span>배</span></div></td><td class="r num" data-rcrs="' + i + '"></td></tr>').join('') + '</tbody>';
     renderRaceCalc();
   }
   function renderRaceCalc() {
@@ -10923,9 +10926,9 @@ img, svg, video { max-width: 100%; }
     const m = brDraft(); if (!m || !brEl('br-calc')) return;
     const c = num(m.cost), n = brNeed(m), x = brMult(m), P = brWinP(m), r = brRtp(m), st = statusOf(r, target());
     $('br-t').innerHTML = '<thead><tr><th>단계</th><th class="r">이번 칼 생존</th><th class="r">여기까지 버틸 확률</th></tr></thead><tbody>' +
-      Array.from({ length: n }, (_, i) => '<tr><td>' + (i + 1) + '번째 칼' + (i === n - 1 ? ' (성공 → ' + brTxt(x) + ' · ' + fmt(Math.floor(c * x)) + '개)' : '') + '</td><td class="r num">' + Math.round(brStepP(m, i) * 1000) / 10 + '%</td><td class="r num">' + slPctTxt(brAlive(m, i + 1)) + '</td></tr>').join('') + '</tbody>';
+      Array.from({ length: n }, (_, i) => '<tr><td>' + (i + 1) + '번째 칼' + (i === n - 1 ? ' (성공 → ' + brMul(x) + ' · ' + fmt(Math.floor(c * x)) + '개)' : '') + '</td><td class="r num">' + Math.round(brStepP(m, i) * 1000) / 10 + '%</td><td class="r num">' + slPctTxt(brAlive(m, i + 1)) + '</td></tr>').join('') + '</tbody>';
     $('br-sum').textContent = 'RTP ' + pct(r);
-    $('br-calc').innerHTML = '<span>성공 확률 <b>' + slPctTxt(P) + '</b> · 보상 <b>' + brTxt(x) + '</b> (강냉이 ' + fmt(Math.floor(c * x)) + '개)</span><span>RTP <b>' + pct(r) + '</b> <span class="status ' + st.cls + '">' + st.label + '</span></span>';
+    $('br-calc').innerHTML = '<span>성공 확률 <b>' + slPctTxt(P) + '</b> · 보상 <b>' + brMul(x) + '</b> (강냉이 ' + fmt(Math.floor(c * x)) + '개)</span><span>RTP <b>' + pct(r) + '</b> <span class="status ' + st.cls + '">' + st.label + '</span></span>';
   }
   function pirateAdminInput(el) {
     const m = brDraft(); if (!m) return false;
@@ -10954,7 +10957,7 @@ img, svg, video { max-width: 100%; }
     const M = bdMults(m), c = num(m.cost), r = bdRtp(m), st = statusOf(r, target());
     M.forEach((x, i) => { const v = document.querySelector('[data-bdv="' + i + '"]'), q = document.querySelector('[data-bdr="' + i + '"]'); if (v) v.textContent = fmt(Math.floor(c * x)) + '개'; if (q) q.textContent = pct(bdP(m, i + 1) * x); });
     $('bd-sum').textContent = 'RTP ' + pct(r);
-    $('bd-calc').innerHTML = '<span>성공 확률 <b>50%</b> · 원샷 해체 <b>' + bdX(M[0]) + '</b> (확률 ' + slPctTxt(bdP(m, 1)) + ')</span><span>RTP <b>' + pct(r) + '</b> <span class="status ' + st.cls + '">' + st.label + '</span></span>';
+    $('bd-calc').innerHTML = '<span>성공 확률 <b>50%</b> · 원샷 해체 <b>' + bdMul(M[0]) + '</b> (확률 ' + slPctTxt(bdP(m, 1)) + ')</span><span>RTP <b>' + pct(r) + '</b> <span class="status ' + st.cls + '">' + st.label + '</span></span>';
   }
   function bombAdminInput(el) {
     const m = bdDraft(); if (!m) return false;
@@ -10966,7 +10969,7 @@ img, svg, video { max-width: 100%; }
     return true;
   }
 
-  // ----- 냥냥 더비 관리: 베팅 범위·목표 RTP + 냥이별 이름·각질·우승 비중 → 배당 자동 -----
+  // ----- 냥냥 더비 관리: 참가비 범위·목표 RTP + 냥이별 이름·각질·우승 비중 → 보상 배수 자동 -----
   let DY_ADM = 'turf';
   const dyDraft = () => draft.machines.find(m => m.mode === 'derby' && (m.stage || 'turf') === DY_ADM);
   function renderDerbyAdmin() {
@@ -10974,8 +10977,8 @@ img, svg, video { max-width: 100%; }
     dySync(m);
     document.querySelectorAll('[data-dyadm]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dyadm === DY_ADM)));
     const fld = (id, label, key, unit, min, step) => '<div class="field"><label for="' + id + '">' + label + '</label><div class="input-unit"><input class="input num" id="' + id + '" type="number" min="' + min + '" step="' + (step || 1) + '" data-dyf="' + key + '" value="' + num(m[key]) + '"><span>' + unit + '</span></div></div>';
-    $('dy-fields').innerHTML = fld('dya-cost', '최소 베팅', 'cost', '강냉이', 1) + fld('dya-max', '최대 베팅', 'maxBet', '강냉이', 1) + fld('dya-rtp', '목표 RTP', 'rtp', '%', 50, .5) + fld('dya-demand', '월 예상 강냉이 소진', 'demand', '강냉이', 0);
-    $('dy-t').innerHTML = '<thead><tr><th>번호</th><th>이름</th><th>각질</th><th class="w-num">우승 비중</th><th class="r">1착 확률</th><th class="r">1착 배당</th><th class="r">3착 안 확률</th><th class="r">3착 배당</th></tr></thead><tbody>' +
+    $('dy-fields').innerHTML = fld('dya-cost', '최소 참가비', 'cost', '강냉이', 1) + fld('dya-max', '최대 참가비', 'maxBet', '강냉이', 1) + fld('dya-rtp', '목표 RTP', 'rtp', '%', 50, .5) + fld('dya-demand', '월 예상 강냉이 소진', 'demand', '강냉이', 0);
+    $('dy-t').innerHTML = '<thead><tr><th>번호</th><th>이름</th><th>각질</th><th class="w-num">우승 비중</th><th class="r">1착 확률</th><th class="r">1착 보상 배수</th><th class="r">3착 안 확률</th><th class="r">3착 보상 배수</th></tr></thead><tbody>' +
       dyRunners(m).map((r, i) => '<tr><td>' + (i + 1) + '번</td><td><input class="input sm" type="text" maxlength="8" data-dyn="' + i + '" value="' + String(r.name).replace(/"/g, '&quot;') + '" aria-label="' + (i + 1) + '번 이름"></td><td><select class="input sm" data-dys="' + i + '" aria-label="' + (i + 1) + '번 각질">' + DY_STYLE.map((t, k) => '<option value="' + k + '"' + (k === r.style ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></td><td><input class="input sm num" type="number" min="0" step="1" data-dyw="' + i + '" value="' + r.w + '" aria-label="' + (i + 1) + '번 우승 비중"></td><td class="r num" data-dyc="pw' + i + '"></td><td class="r num" data-dyc="win' + i + '"></td><td class="r num" data-dyc="p3' + i + '"></td><td class="r num" data-dyc="show' + i + '"></td></tr>').join('') + '</tbody>';
     renderDerbyCalc();
   }
@@ -10985,7 +10988,7 @@ img, svg, video { max-width: 100%; }
     B.forEach(b => { set('pw' + b.i, slPctTxt(b.pw)); set('win' + b.i, dyMul(b.win)); set('p3' + b.i, slPctTxt(b.p3)); set('show' + b.i, dyMul(b.show)); });
     const mx = dyMaxRtp(m), av = dyAvgRtp(m), st = statusOf(mx, target());
     $('dy-sum').textContent = 'RTP 최대 ' + pct(mx);
-    $('dy-calc').innerHTML = '<span>평균 RTP <b>' + pct(av) + '</b> (배당 내림 때문에 목표보다 조금 낮아요)</span><span>최대 RTP <b>' + pct(mx) + '</b> <span class="status ' + st.cls + '">' + st.label + '</span></span>';
+    $('dy-calc').innerHTML = '<span>평균 RTP <b>' + pct(av) + '</b> (보상 배수 내림 때문에 목표보다 조금 낮아요)</span><span>최대 RTP <b>' + pct(mx) + '</b> <span class="status ' + st.cls + '">' + st.label + '</span></span>';
   }
   function derbyAdminInput(el) {
     const m = dyDraft(); if (!m) return false;
@@ -11389,13 +11392,13 @@ img, svg, video { max-width: 100%; }
     { id: 'archery', name: '깡통 사격', sub: '10초 사격', ic: '#F76707', fc: '#D9480F', badge: 'N', desc: '10초 동안 튀어나오는 캔을 맞혀요. 맞힌 캔 안에서 상품이 나와요.' },
     { id: 'slot', name: '캐릭터 슬롯', sub: '3단 맞추기', ic: '#9C36B5', fc: '#862E9C', badge: 'N', desc: '머리·몸통·다리 릴이 차례로 멈춰요. 한 캐릭터로 맞추면 당첨!' },
     { id: 'gslot', name: '상품 슬롯', sub: '상품 3단 맞추기', ic: '#1C7ED6', fc: '#1864AB', badge: 'N', desc: '상품 그림 3칸을 한 상품으로 맞추면 그 상품을 받아요!' },
-    { id: 'race', name: '냥냥 레이스', sub: '1등 맞히기', ic: '#2F9E44', fc: '#2B8A3E', badge: 'N', desc: '캐릭터 5마리가 달려요. 1등이나 3위 안을 맞히면 배당만큼!' },
-    { id: 'fish', name: '냥 낚시터', sub: '챔질 타이밍', ic: '#1971C2', fc: '#1864AB', badge: 'N', desc: '찌가 쑥 잠길 때 챔질! 황금 잉어를 낚으면 ×30이에요.' },
+    { id: 'race', name: '냥냥 레이스', sub: '1등 맞히기', ic: '#2F9E44', fc: '#2B8A3E', badge: 'N', desc: '캐릭터 5마리가 달려요. 1등이나 3위 안을 맞히면 보상 배수만큼!' },
+    { id: 'fish', name: '냥 낚시터', sub: '챔질 타이밍', ic: '#1971C2', fc: '#1864AB', badge: 'N', desc: '찌가 쑥 잠길 때 챔질! 황금 잉어가 최고 보상이에요.' },
     { id: 'wheel', name: '럭키 룰렛', sub: '3겹 휠', ic: '#D6336C', fc: '#A61E4D', badge: 'N', desc: '안쪽·가운데·바깥 휠에 같은 그림 3개! 세븐 3개면 ×450이에요.' },
     { id: 'scratch', name: '럭키 스크래치', sub: '한정 복권', ic: '#E8590C', fc: '#D9480F', badge: 'N', desc: '은박을 긁어 같은 그림 3개! 치킨 기프티콘이 2장 숨어 있어요.' },
     { id: 'pirate', name: '해적 통 룰렛', sub: '칼 꽂기 버티기', ic: '#C92A2A', fc: '#7A1010', badge: 'N', desc: '칼 5개를 모두 꽂고 버티면 보물 획득! 해적이 튀어나오면 끝.' },
     { id: 'bomb', name: '폭탄 해체반', sub: '해체 선 찾기', ic: '#E67700', fc: '#A85400', badge: 'N', desc: '선 5개 중 해체 선은 하나! 빨리 해체할수록 보상 UP.' },
-    { id: 'derby', name: '냥냥 더비', sub: '3D 경주 중계', ic: '#1C7ED6', fc: '#0B4AA8', badge: 'N', desc: '냥냥 레이스 친구들의 1600m 3D 레이스! 응원 선수의 1착에 걸어 보세요.' },
+    { id: 'derby', name: '냥냥 더비', sub: '3D 경주 중계', ic: '#1C7ED6', fc: '#0B4AA8', badge: 'N', desc: '냥냥 레이스 친구들의 1600m 3D 레이스! 응원 선수의 1착을 맞혀 보세요.' },
     { id: 'kart', name: '냥냥 카트', sub: '카트 서킷 레이스', ic: '#E8590C', fc: '#A63C06', badge: 'N', desc: '카트를 탄 냥냥 친구들의 서킷 레이스! 드리프트·부스트·시상식까지.' },
     { id: 'sling', name: '박 터뜨리기', sub: '냥이 새총', ic: '#2F9E44', fc: '#1B6E2D', badge: 'N', desc: '새총으로 냥이를 날려 박을 맞히면 팝콘이 펑!' },
     { id: 'hop', name: '냥이 징검다리', sub: '좌우로 징검다리', ic: '#7C8CF8', fc: '#4B4FB8', badge: 'N', desc: '자동으로 건너는 냥이를 좌우로 움직여 체크포인트마다 팝콘 상자!' }
