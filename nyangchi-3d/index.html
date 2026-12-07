@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>냥치 3D 월드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 투네랜드식 귀엽고 경쾌한 놀이터, 말은 짧고 다정하게
+   IDEA: 블록으로 쌓은 장난감 섬 — 냥치가 뛰어노는 복셀 디오라마
+   PICTURE: 화면 전체가 3D 월드, HUD는 사탕처럼 둥근 카드 몇 개만
+   COLOUR and TYPE: 하늘색 #8fd3ff → 연분홍 지평선, 투네 핑크 #FF6FA0 강조, Jua
+   LAYOUT: 좌상 타이틀·강냉이, 우상 미니맵, 하단 조작 안내, 모바일은 조이스틱·점프 */
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#8fd3ff;font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#2b2140;-webkit-user-select:none;user-select:none}
+#sky{position:fixed;inset:0;background:linear-gradient(#5fbdf5 0%,#9fdcff 55%,#ffe3ef 100%)}
+canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+.card{position:fixed;background:rgba(255,255,255,.88);border:3px solid #fff;border-radius:18px;box-shadow:0 4px 0 rgba(43,33,64,.18);backdrop-filter:blur(4px)}
+#hud{top:14px;left:14px;padding:10px 16px 10px 12px;display:flex;align-items:center;gap:10px}
+#hud .face{width:44px;height:44px;border-radius:12px;background:#dff3ff;display:grid;place-items:center}
+#hud h1{margin:0;font-size:20px;line-height:1.05;font-weight:400}
+#hud p{margin:2px 0 0;font-size:13px;color:#7a6f8c}
+#pop{top:76px;left:14px;padding:6px 14px 6px 8px;display:flex;align-items:center;gap:8px;font-size:18px}
+#pop b{font-weight:400;color:#C2255C;font-variant-numeric:tabular-nums}
+#map{top:14px;right:14px;padding:6px;line-height:0}
+#map canvas{width:132px;height:132px;border-radius:12px;image-rendering:pixelated}
+#help{left:50%;bottom:14px;transform:translateX(-50%);padding:8px 14px;font-size:14px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 28px)}
+#help kbd{font-family:inherit;background:#2b2140;color:#fff;border-radius:6px;padding:1px 7px;margin-right:4px;font-size:13px}
+#toast{left:50%;top:22%;transform:translate(-50%,-10px);padding:12px 22px;font-size:22px;color:#C2255C;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#load{position:fixed;inset:0;display:grid;place-items:center;font-size:22px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+#joy,#jump{display:none}
+.touch #help{display:none}
+.touch #joy{display:block;position:fixed;left:28px;bottom:28px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.35);border:3px solid rgba(255,255,255,.8);pointer-events:none}
+#knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;box-shadow:0 3px 0 rgba(43,33,64,.2)}
+.touch #jump{display:grid;place-items:center;position:fixed;right:28px;bottom:36px;width:84px;height:84px;border-radius:50%;background:#FF6FA0;color:#fff;font:22px Jua,sans-serif;border:4px solid #fff;box-shadow:0 4px 0 rgba(43,33,64,.25);touch-action:none}
+@media(max-width:600px){#map canvas{width:96px;height:96px}#hud h1{font-size:17px}#hud p{display:none}#pop{top:70px}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<div id="load">냥치가 섬을 쌓는 중…</div>
+<canvas id="gl" tabindex="0"></canvas>
+<div id="hud" class="card">
+  <div class="face"><svg width="34" height="30" viewBox="0 0 34 30"><path d="M4 12 6 2l7 6h8l7-6 2 10v8c0 5-5 8-13 8S4 25 4 20z" fill="#fff" stroke="#2b2140" stroke-width="2.2" stroke-linejoin="round"/><path d="M7 5l1 5 3-2zM27 5l-1 5-3-2z" fill="#ffa3bd"/><circle cx="12" cy="17" r="1.6" fill="#2b2140"/><circle cx="22" cy="17" r="1.6" fill="#2b2140"/><path d="M14 20q1.5 2 3 0 1.5 2 3 0" fill="none" stroke="#2b2140" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+  <div><h1>냥치 3D 월드</h1><p>투네랜드 블록섬 · 1차 이동 프로토타입</p></div>
+</div>
+<div id="pop" class="card"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="9" cy="11" r="6" fill="#fff6d6" stroke="#e9b949" stroke-width="2"/><circle cx="17" cy="10" r="6" fill="#fff6d6" stroke="#e9b949" stroke-width="2"/><circle cx="13" cy="17" r="6" fill="#ffe08a" stroke="#e9b949" stroke-width="2"/></svg>강냉이 <b id="cnt">0 / 0</b></div>
+<div id="map" class="card"><canvas id="mm" width="144" height="144"></canvas></div>
+<div id="help" class="card"><span><kbd>WASD</kbd>이동</span><span><kbd>Shift</kbd>달리기</span><span><kbd>Space</kbd>점프</span><span><kbd>드래그</kbd>시점</span><span><kbd>휠</kbd>줌</span><span><kbd>R</kbd>광장으로</span></div>
+<div id="toast" class="card"></div>
+<div id="joy"><div id="knob"></div></div>
+<button id="jump" aria-label="점프">점프</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+if (!window.THREE) { $('load').textContent = '3D 엔진을 불러오지 못했어요. 새로고침해 주세요.'; throw new Error('three missing'); }
+const T = THREE;
+const N = 72, WATER = 4, SEED = 20261207, C = N / 2;
+const isTouch = matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window;
+if (isTouch) document.body.classList.add('touch');
+
+/* ---------- 난수·노이즈 ---------- */
+let rs = SEED; const rnd = () => { rs = (rs + 0x6D2B79F5) | 0; let t = Math.imul(rs ^ (rs >>> 15), 1 | rs); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const hash = (x, z) => { let h = (Math.imul(x, 374761393) + Math.imul(z, 668265263) + SEED) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967295; };
+const sm = t => t * t * (3 - 2 * t);
+const vn = (x, z) => { const xi = Math.floor(x), zi = Math.floor(z), u = sm(x - xi), v = sm(z - zi); const a = hash(xi, zi), b = hash(xi + 1, zi), c = hash(xi, zi + 1), d = hash(xi + 1, zi + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
+const fbm = (x, z) => vn(x / 18, z / 18) * .6 + vn(x / 9, z / 9) * .3 + vn(x / 4, z / 4) * .1;
+
+/* ---------- 픽셀 텍스처 ---------- */
+const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+function tex(base, vary, extra, size = 16) {
+  const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d'); const b = hex(base);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) { const k = 1 + (rnd() - .5) * vary; g.fillStyle = `rgb(${b.map(v => Math.min(255, v * k | 0))})`; g.fillRect(x, y, 1, 1); }
+  if (extra) extra(g, size);
+  const t = new T.CanvasTexture(c); t.magFilter = T.NearestFilter; t.minFilter = T.NearestFilter; return t;
+}
+const px = (g, col, pts) => { g.fillStyle = col; pts.forEach(([x, y, w = 1, h = 1]) => g.fillRect(x, y, w, h)); };
+const M = t => new T.MeshLambertMaterial({ map: t });
+const grassTop = tex('#6fcf5a', .22), dirt = tex('#9a6a44', .25);
+const grassSide = tex('#9a6a44', .25, g => { for (let x = 0; x < 16; x++) { const d = 3 + (hash(x, 7) * 3 | 0); for (let y = 0; y < d; y++) px(g, y === d - 1 ? '#57b246' : '#6fcf5a', [[x, y]]); } });
+const stone = tex('#9aa0a8', .28, g => px(g, '#7d838c', [[3, 4, 3, 1], [10, 9, 4, 1], [5, 13, 3, 1]]));
+const sand = tex('#f2dc9b', .12);
+const logSide = tex('#8a5a35', .15, g => { for (let x = 1; x < 16; x += 4) px(g, '#6e4527', [[x, 0, 1, 16]]); });
+const logTop = tex('#c99a63', .1, g => { g.strokeStyle = '#8a5a35'; g.lineWidth = 1; [6, 3].forEach(r => g.strokeRect(8 - r + .5, 8 - r + .5, r * 2 - 1, r * 2 - 1)); });
+const leaf = tex('#4fb34a', .35, g => { for (let i = 0; i < 18; i++) px(g, '#3a8f3a', [[rnd() * 16 | 0, rnd() * 16 | 0]]); });
+const plank = tex('#e0b47a', .12, g => { for (let y = 3; y < 16; y += 4) px(g, '#b88a52', [[0, y, 16, 1]]); px(g, '#b88a52', [[5, 0, 1, 3], [11, 4, 1, 3], [3, 8, 1, 3], [9, 12, 1, 3]]); });
+const roof = tex('#FF6FA0', .12, g => { for (let y = 3; y < 16; y += 4) px(g, '#d6457e', [[0, y, 16, 1]]); for (let y = 0; y < 16; y += 4) px(g, '#ff9cc0', [[(y / 4 % 2) * 4 + 2, y, 3, 1], [(y / 4 % 2) * 4 + 10, y, 3, 1]]); });
+const tile = tex('#f1dcb8', .06, g => px(g, '#d9b98a', [[0, 0, 16, 1], [0, 0, 1, 16], [8, 0, 1, 16], [0, 8, 16, 1]]));
+const MAT = {
+  1: [M(grassSide), M(grassSide), M(grassTop), M(dirt), M(grassSide), M(grassSide)],
+  2: M(dirt), 3: M(stone), 4: M(sand),
+  5: [M(logSide), M(logSide), M(logTop), M(logTop), M(logSide), M(logSide)],
+  6: M(leaf), 7: M(plank), 8: M(roof), 9: M(tile)
+};
+
+/* ---------- 월드 생성 ---------- */
+const vox = new Map(); const key = (x, y, z) => x + ',' + y + ',' + z;
+const set = (x, y, z, t) => vox.set(key(x, y, z), t), get = (x, y, z) => vox.get(key(x, y, z));
+const H = [...Array(N)].map(() => new Array(N).fill(0));
+const taken = [...Array(N)].map(() => new Array(N).fill(false));
+for (let x = 0; x < N; x++) for (let z = 0; z < N; z++) {
+  let h = 2 + fbm(x, z) * 12;
+  const lake = Math.hypot(x - 18, z - 52); h -= Math.max(0, 7 - lake * .55);
+  const d = Math.hypot(x - C, z - C); if (d < 9) h = h + (6 - h) * sm(Math.min(1, (9 - d) / 3));
+  const edge = Math.min(x, z, N - 1 - x, N - 1 - z); if (edge < 4) h += (4 - edge) * 1.6;
+  H[x][z] = Math.max(1, Math.min(16, Math.round(h)));
+}
+function flatten(x0, z0, w, d, h) { for (let x = x0 - 1; x <= x0 + w; x++) for (let z = z0 - 1; z <= z0 + d; z++) if (H[x] && H[x][z] !== undefined) { H[x][z] = h; taken[x][z] = true; } }
+for (let x = C - 6; x <= C + 6; x++) for (let z = C - 6; z <= C + 6; z++) if (Math.hypot(x - C, z - C) < 6.5) taken[x][z] = true;
+const houses = [[C + 10, C - 10], [C - 15, C - 6], [C + 8, C + 11]];
+houses.forEach(([x, z]) => flatten(x, z, 7, 7, Math.max(WATER + 2, H[x + 3][z + 3])));
+for (let x = 0; x < N; x++) for (let z = 0; z < N; z++) {
+  const h = H[x][z], beach = h <= WATER + 1;
+  for (let y = 0; y < h; y++) set(x, y, z, y === h - 1 ? (beach ? 4 : 1) : y < h - 4 ? 3 : beach ? 4 : 2);
+  if (h > 9 && hash(x, z * 3) > .55) set(x, h - 1, z, 3);
+}
+for (let x = C - 6; x <= C + 6; x++) for (let z = C - 6; z <= C + 6; z++) if (Math.hypot(x - C, z - C) < 6.5) set(x, H[x][z] - 1, z, 9);
+houses.forEach(([x0, z0]) => {
+  const h = H[x0][z0];
+  for (let x = 0; x < 7; x++) for (let z = 0; z < 7; z++) {
+    set(x0 + x, h - 1, z0 + z, 9);
+    const wall = x === 0 || z === 0 || x === 6 || z === 6;
+    const door = (z === 0 || z === 6) && x === 3, win = (x === 0 || x === 6) && z === 3;
+    if (wall) for (let y = 0; y < 3; y++) { if (door && y < 2) continue; if (win && y === 1) continue; set(x0 + x, h + y, z0 + z, (x % 6 === 0 && z % 6 === 0) ? 5 : 7); }
+  }
+  for (let l = 0; l < 4; l++) for (let x = l - 1; x <= 7 - l; x++) for (let z = l - 1; z <= 7 - l; z++) if (l === 3 || x === l - 1 || z === l - 1 || x === 7 - l || z === 7 - l || l === 0) set(x0 + x, h + 3 + l, z0 + z, 8);
+});
+const flowers = [];
+for (let i = 0; i < 900; i++) {
+  const x = 3 + (rnd() * (N - 6) | 0), z = 3 + (rnd() * (N - 6) | 0), h = H[x][z];
+  if (taken[x][z] || h <= WATER + 1 || h > 11 || get(x, h, z)) continue;
+  if (rnd() < .09) {
+    let ok = true; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) if (taken[x + a] && taken[x + a][z + b]) ok = false;
+    if (!ok) continue;
+    const th = 3 + (rnd() * 2 | 0);
+    for (let y = 0; y < th; y++) set(x, h + y, z, 5);
+    for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) for (let y = th - 2; y <= th + 1; y++) {
+      const r = Math.abs(a) + Math.abs(b) + Math.max(0, y - th) * 2; if (r > 3 || (r === 3 && rnd() < .5)) continue;
+      if (!get(x + a, h + y, z + b)) set(x + a, h + y, z + b, 6);
+    }
+    taken[x][z] = true;
+  } else if (rnd() < .5) flowers.push([x, h, z]);
+}
+const top = (x, z) => { for (let y = 24; y >= 0; y--) if (get(x, y, z)) return y + 1; return 0; };
+
+/* ---------- 렌더러·씬 ---------- */
+const canvas = $('gl');
+const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+const scene = new T.Scene();
+scene.fog = new T.Fog(0xcfeaff, 34, 78);
+const camera = new T.PerspectiveCamera(62, 1, .1, 200);
+scene.add(new T.HemisphereLight(0xdff2ff, 0x8a7a5a, .75));
+const sun = new T.DirectionalLight(0xfff4e0, .85); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 90 }); sun.shadow.bias = -.0006;
+scene.add(sun, sun.target);
+
+const box = new T.BoxGeometry(1, 1, 1), mtx = new T.Matrix4();
+const buckets = {};
+vox.forEach((t, k) => {
+  const [x, y, z] = k.split(',').map(Number);
+  if (get(x + 1, y, z) && get(x - 1, y, z) && get(x, y + 1, z) && get(x, y, z + 1) && get(x, y, z - 1) && (y === 0 || get(x, y - 1, z))) return;
+  (buckets[t] = buckets[t] || []).push(x + .5, y + .5, z + .5);
+});
+Object.keys(buckets).forEach(t => {
+  const a = buckets[t], m = new T.InstancedMesh(box, MAT[t], a.length / 3);
+  for (let i = 0; i < a.length; i += 3) { mtx.makeTranslation(a[i], a[i + 1], a[i + 2]); m.setMatrixAt(i / 3, mtx); }
+  m.castShadow = m.receiveShadow = true; scene.add(m);
+});
+const water = new T.Mesh(new T.PlaneGeometry(N, N), new T.MeshLambertMaterial({ color: 0x4fb8ee, transparent: true, opacity: .72 }));
+water.rotation.x = -Math.PI / 2; water.position.set(C, WATER - .15, C); water.receiveShadow = true; scene.add(water);
+{ // 꽃
+  const cols = [0xff6fa0, 0xffd84d, 0xffffff, 0x9b7bff, 0xff8a4d];
+  const stem = new T.InstancedMesh(new T.BoxGeometry(.08, .3, .08), new T.MeshLambertMaterial({ color: 0x3f9a3a }), flowers.length);
+  const head = new T.InstancedMesh(new T.BoxGeometry(.22, .18, .22), new T.MeshLambertMaterial({ color: 0xffffff }), flowers.length);
+  const col = new T.Color();
+  flowers.forEach(([x, h, z], i) => {
+    const ox = x + .25 + hash(x, z) * .5, oz = z + .25 + hash(z, x) * .5;
+    mtx.makeTranslation(ox, h + .15, oz); stem.setMatrixAt(i, mtx);
+    mtx.makeTranslation(ox, h + .36, oz); head.setMatrixAt(i, mtx); head.setColorAt(i, col.setHex(cols[(hash(x * 7, z) * cols.length) | 0]));
+  });
+  scene.add(stem, head);
+}
+{ // 광장 표지판
+  for (let y = 0; y < 2; y++) { set(C - 2, 6 + y, C - 5, 5); set(C + 2, 6 + y, C - 5, 5); }
+  [[C - 2], [C + 2]].forEach(([x]) => { const p = new T.Mesh(box, MAT[5]); p.position.set(x + .5, 7, C - 4.5); p.scale.set(1, 2, 1); p.castShadow = true; scene.add(p); });
+  const c = document.createElement('canvas'); c.width = 512; c.height = 160; const g = c.getContext('2d');
+  const tx = new T.CanvasTexture(c);
+  const draw = () => { g.fillStyle = '#ffd1e1'; g.fillRect(0, 0, 512, 160); g.fillStyle = '#FF6FA0'; g.fillRect(0, 0, 512, 14); g.fillRect(0, 146, 512, 14);
+    g.fillStyle = '#2b2140'; g.textAlign = 'center'; g.font = '84px Jua, sans-serif'; g.fillText('투네랜드', 256, 108); tx.needsUpdate = true; };
+  draw(); document.fonts && document.fonts.load('84px Jua').then(draw).catch(() => {});
+  const sign = new T.Mesh(new T.BoxGeometry(5.4, 1.7, .2), [M(plank), M(plank), M(plank), M(plank), new T.MeshLambertMaterial({ map: tx }), new T.MeshLambertMaterial({ map: tx })]);
+  sign.position.set(C + .5, 8.6, C - 4.5); sign.castShadow = true; scene.add(sign);
+}
+const clouds = [];
+for (let i = 0; i < 14; i++) {
+  const g = new T.Group(), m = new T.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: .92 });
+  const n = 3 + (rnd() * 3 | 0); for (let j = 0; j < n; j++) { const b = new T.Mesh(box, m); b.scale.set(3 + rnd() * 4, 1, 2 + rnd() * 3); b.position.set(j * 2.4 - n, rnd() * .4, rnd() * 2 - 1); g.add(b); }
+  g.position.set(rnd() * N * 1.6 - N * .3, 24 + rnd() * 6, rnd() * N * 1.6 - N * .3); scene.add(g); clouds.push(g);
+}
+
+/* ---------- 냥치 (복셀) ---------- */
+function part(w, h, d, mat, x, y, z, parent) { const m = new T.Mesh(new T.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = true; parent.add(m); return m; }
+const L = c => new T.MeshLambertMaterial({ color: c });
+const white = L(0xffffff), blue = L(0x9fdcf7), pink = L(0xffa3bd), grey = L(0xc9c9d4);
+const faceTex = tex('#ffffff', .02, g => {
+  px(g, '#2b2140', [[9, 14, 2, 3], [21, 14, 2, 3]]);
+  px(g, '#2b2140', [[13, 19], [14, 20], [15, 19], [16, 19], [17, 20], [18, 19]]);
+  px(g, '#ffb3c8', [[6, 18, 3, 2], [23, 18, 3, 2]]);
+}, 32);
+const cat = new T.Group(); scene.add(cat);
+const body = new T.Group(); cat.add(body);
+const hipL = new T.Group(), hipR = new T.Group(), armL = new T.Group(), armR = new T.Group(), head = new T.Group(), tail = new T.Group();
+hipL.position.set(-.16, .3, 0); hipR.position.set(.16, .3, 0); body.add(hipL, hipR);
+[hipL, hipR].forEach(h => { part(.22, .3, .24, white, 0, -.15, 0, h); part(.18, .04, .16, pink, 0, -.29, .05, h); });
+part(.64, .5, .48, blue, 0, .55, 0, body);
+part(.66, .09, .5, white, 0, .78, 0, body);
+armL.position.set(-.41, .74, 0); armR.position.set(.41, .74, 0); body.add(armL, armR);
+[armL, armR].forEach(a => { part(.17, .36, .2, white, 0, -.16, 0, a); part(.15, .08, .06, pink, 0, -.3, .09, a); });
+head.position.set(0, 1.17, 0); body.add(head);
+part(.88, .74, .8, [white, white, white, white, new T.MeshLambertMaterial({ map: faceTex }), white], 0, 0, 0, head);
+[-1, 1].forEach(s => { const e = new T.Group(); e.position.set(s * .29, .4, 0); e.rotation.z = -s * .18; head.add(e);
+  part(.24, .22, .12, white, 0, 0, 0, e); part(.13, .13, .02, pink, 0, -.01, .065, e); });
+part(.3, .06, .02, grey, 0, .3, -.41, head); part(.3, .06, .02, grey, 0, .18, -.41, head);
+tail.position.set(0, .45, -.24); tail.rotation.x = -.7; body.add(tail);
+part(.12, .12, .46, white, 0, 0, -.23, tail); part(.14, .14, .07, grey, 0, 0, -.18, tail); part(.14, .14, .07, grey, 0, 0, -.36, tail);
+const shadowDisc = new T.Mesh(new T.CircleGeometry(.4, 16), new T.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .18, depthWrite: false }));
+shadowDisc.rotation.x = -Math.PI / 2; scene.add(shadowDisc);
+
+/* ---------- 강냉이 ---------- */
+const kMat = L(0xfff6d6), kMat2 = L(0xffd45a), kernels = [];
+let placed = 0, guard = 0;
+while (placed < 28 && guard++ < 4000) {
+  const x = 4 + (rnd() * (N - 8) | 0), z = 4 + (rnd() * (N - 8) | 0); const y = top(x, z);
+  if (y <= WATER || Math.hypot(x - C, z - C) < 4 || kernels.some(k => Math.hypot(k.x - x, k.z - z) < 6)) continue;
+  const g = new T.Group(); part(.28, .28, .28, kMat, -.08, 0, 0, g); part(.26, .26, .26, kMat, .1, .08, .04, g); part(.22, .22, .22, kMat2, 0, -.1, .12, g);
+  g.position.set(x + .5, y + .6, z + .5); scene.add(g); kernels.push({ g, x: x + .5, y: y + .6, z: z + .5, ph: rnd() * 6 }); placed++;
+}
+let got = 0; const total = kernels.length; $('cnt').textContent = `0 / ${total}`;
+const sparks = [];
+function burst(p) { for (let i = 0; i < 10; i++) { const s = new T.Mesh(box, i % 2 ? kMat : kMat2); s.scale.setScalar(.12); s.position.copy(p); scene.add(s); sparks.push({ s, v: new T.Vector3(rnd() - .5, rnd() * 1.2 + .6, rnd() - .5).multiplyScalar(5), t: .7 }); } }
+
+/* ---------- 소리 ---------- */
+let ac = null;
+function blip(f1, f2, dur, type = 'square', vol = .06) {
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur); } catch (e) {}
+}
+let toastT = 0; function toast(s) { $('toast').textContent = s; $('toast').classList.add('on'); toastT = 2.2; }
+
+/* ---------- 미니맵 ---------- */
+const mm = $('mm'), mg = mm.getContext('2d'), mmBase = document.createElement('canvas'); mmBase.width = mmBase.height = N;
+{ const g = mmBase.getContext('2d'); const colr = { 1: '#6fcf5a', 3: '#9aa0a8', 4: '#f2dc9b', 5: '#3a8f3a', 6: '#3f9a3a', 7: '#e0b47a', 8: '#FF6FA0', 9: '#fff3dc', 2: '#9a6a44' };
+  for (let x = 0; x < N; x++) for (let z = 0; z < N; z++) { const y = top(x, z); const t = get(x, y - 1, z); g.fillStyle = y <= WATER - 1 ? '#4fb8ee' : colr[t] || '#6fcf5a'; g.fillRect(x, z, 1, 1); if (y > 8 && t === 1) { g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(x, z, 1, 1); } } }
+
+/* ---------- 물리 ---------- */
+const P = { x: C + .5, y: 7, z: C + 2.5, vx: 0, vy: 0, vz: 0, ground: false, face: Math.PI };
+const HW = .3, HH = 1.5;
+const solid = (x, y, z) => x < 0 || z < 0 || x >= N || z >= N || !!get(x, y, z);
+function hit(px_, py, pz) {
+  for (let x = Math.floor(px_ - HW); x <= Math.floor(px_ + HW - 1e-4); x++)
+    for (let y = Math.floor(py); y <= Math.floor(py + HH - 1e-4); y++)
+      for (let z = Math.floor(pz - HW); z <= Math.floor(pz + HW - 1e-4); z++) if (y >= 0 && solid(x, y, z)) return true;
+  return false;
+}
+function moveH(axis, d) {
+  if (!d) return; const o = P[axis]; P[axis] += d;
+  if (!hit(P.x, P.y, P.z)) return;
+  if (P.ground) { const y0 = P.y; P.y = Math.floor(P.y + .01) + 1; if (!hit(P.x, P.y, P.z)) { stepLift += P.y - y0; return; } P.y = y0; }
+  P[axis] = o; P['v' + axis] = 0;
+}
+let stepLift = 0;
+
+/* ---------- 입력 ---------- */
+const keys = {}; let jumpReq = false, yaw = 0, pitch = .38, dist = 6.5;
+addEventListener('keydown', e => { keys[e.code] = true; if (e.code === 'Space') { jumpReq = true; e.preventDefault(); } if (e.code === 'KeyR') { Object.assign(P, { x: C + .5, y: 8, z: C + 2.5, vx: 0, vy: 0, vz: 0 }); toast('광장으로 돌아왔어요'); } });
+addEventListener('keyup', e => { keys[e.code] = false; });
+addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+let look = null, joy = null, jx = 0, jz = 0;
+canvas.addEventListener('pointerdown', e => {
+  canvas.focus();
+  if (e.pointerType === 'touch' && e.clientX < innerWidth * .45 && !joy) { joy = { id: e.pointerId, x: e.clientX, y: e.clientY }; const j = $('joy'); j.style.left = (e.clientX - 62) + 'px'; j.style.top = (e.clientY - 62) + 'px'; j.style.bottom = 'auto'; }
+  else if (!look) look = { id: e.pointerId, x: e.clientX, y: e.clientY };
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove', e => {
+  if (joy && e.pointerId === joy.id) { let dx = e.clientX - joy.x, dy = e.clientY - joy.y; const l = Math.hypot(dx, dy), m = 50; if (l > m) { dx *= m / l; dy *= m / l; } jx = dx / m; jz = -dy / m; $('knob').style.transform = `translate(${dx}px,${dy}px)`; }
+  else if (look && e.pointerId === look.id) { yaw -= (e.clientX - look.x) * .006; pitch = Math.max(-.15, Math.min(1.25, pitch + (e.clientY - look.y) * .005)); look.x = e.clientX; look.y = e.clientY; }
+});
+const release = e => { if (joy && e.pointerId === joy.id) { joy = null; jx = jz = 0; $('knob').style.transform = ''; const j = $('joy'); j.style.left = '28px'; j.style.top = 'auto'; j.style.bottom = '28px'; } if (look && e.pointerId === look.id) look = null; };
+canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
+canvas.addEventListener('wheel', e => { dist = Math.max(3, Math.min(12, dist + e.deltaY * .006)); e.preventDefault(); }, { passive: false });
+$('jump').addEventListener('pointerdown', e => { jumpReq = true; e.preventDefault(); });
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+
+/* ---------- 루프 ---------- */
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+const camPos = new T.Vector3(), tgt = new T.Vector3(); let walkPh = 0, last = performance.now(), camY = P.y, first = true;
+const lerpA = (a, b, t) => { let d = ((b - a + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI; return a + d * t; };
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  // 입력 → 목표 속도
+  let ix = jx, iz = jz;
+  if (keys.KeyW || keys.ArrowUp) iz += 1; if (keys.KeyS || keys.ArrowDown) iz -= 1;
+  if (keys.KeyD || keys.ArrowRight) ix += 1; if (keys.KeyA || keys.ArrowLeft) ix -= 1;
+  if (keys.KeyQ) yaw += dt * 2; if (keys.KeyE) yaw -= dt * 2;
+  const il = Math.hypot(ix, iz); if (il > 1) { ix /= il; iz /= il; }
+  const inWater = P.y < WATER - .3;
+  const sp = (keys.ShiftLeft || keys.ShiftRight || il > .95 && joy ? 7 : 4.3) * (inWater ? .55 : 1);
+  const fx = -Math.sin(yaw), fz = -Math.cos(yaw), rx = Math.cos(yaw), rz = -Math.sin(yaw);
+  const mx = (fx * iz + rx * ix) * sp, mz = (fz * iz + rz * ix) * sp;
+  const acc = P.ground ? 14 : 5;
+  P.vx += (mx - P.vx) * Math.min(1, acc * dt); P.vz += (mz - P.vz) * Math.min(1, acc * dt);
+  if (jumpReq && (P.ground || inWater)) { P.vy = inWater ? 6 : 8.6; P.ground = false; blip(330, 660, .12, 'square', .04); }
+  jumpReq = false;
+  P.vy -= (inWater ? 12 : 26) * dt; if (inWater) P.vy = Math.max(P.vy, -3);
+  const steps = Math.ceil(Math.max(Math.abs(P.vx), Math.abs(P.vz), Math.abs(P.vy)) * dt / .2) || 1;
+  for (let i = 0; i < steps; i++) {
+    moveH('x', P.vx * dt / steps); moveH('z', P.vz * dt / steps);
+    const dy = P.vy * dt / steps; P.y += dy; P.ground = false;
+    if (hit(P.x, P.y, P.z)) { if (dy < 0) { P.y = Math.floor(P.y) + 1; P.ground = true; } else P.y = Math.floor(P.y + HH) - HH - 1e-3; P.vy = 0; }
+  }
+  if (!P.ground && P.vy <= 0 && hit(P.x, P.y - .05, P.z)) P.ground = true;
+  // 냥치 자세
+  const hs = Math.hypot(P.vx, P.vz);
+  if (hs > .3) P.face = lerpA(P.face, Math.atan2(P.vx, P.vz), Math.min(1, dt * 12));
+  cat.position.set(P.x, P.y, P.z); cat.rotation.y = P.face;
+  walkPh += dt * hs * 2.4; const amt = Math.min(1, hs / 4);
+  if (P.ground) {
+    const s = Math.sin(walkPh);
+    hipL.rotation.x = s * .9 * amt; hipR.rotation.x = -s * .9 * amt;
+    armL.rotation.x = -s * .8 * amt; armR.rotation.x = s * .8 * amt; armL.rotation.z = armR.rotation.z = 0;
+    body.position.y = Math.abs(Math.cos(walkPh)) * .07 * amt + (1 - amt) * Math.sin(now / 500) * .015;
+    head.rotation.z = Math.sin(walkPh) * .05 * amt; tail.rotation.x = -.7 + Math.sin(now / 260) * .15;
+  } else {
+    hipL.rotation.x = -.6; hipR.rotation.x = .3; armL.rotation.z = -2.4; armR.rotation.z = 2.4; armL.rotation.x = armR.rotation.x = 0; body.position.y = 0; tail.rotation.x = -1.1;
+  }
+  shadowDisc.position.set(P.x, top(Math.floor(P.x), Math.floor(P.z)) + .02, P.z);
+  shadowDisc.visible = shadowDisc.position.y <= P.y + .1;
+  // 강냉이
+  kernels.forEach(k => { if (k.done) return; k.ph += dt; k.g.rotation.y += dt * 1.6; k.g.position.y = k.y + Math.sin(k.ph * 2.2) * .15;
+    if (Math.hypot(k.x - P.x, k.y - (P.y + .6), k.z - P.z) < 1.1) { k.done = true; scene.remove(k.g); burst(k.g.position); got++; $('cnt').textContent = `${got} / ${total}`; blip(700, 1400, .15, 'triangle', .08);
+      toast(got === total ? '강냉이를 모두 모았어요!' : got % 5 === 0 ? `강냉이 ${got}개째!` : '강냉이 획득!'); } });
+  for (let i = sparks.length - 1; i >= 0; i--) { const s = sparks[i]; s.t -= dt; s.v.y -= 14 * dt; s.s.position.addScaledVector(s.v, dt); if (s.t <= 0) { scene.remove(s.s); sparks.splice(i, 1); } }
+  clouds.forEach(c => { c.position.x += dt * .8; if (c.position.x > N * 1.4) c.position.x = -N * .4; });
+  water.position.y = WATER - .15 + Math.sin(now / 900) * .03;
+  if (toastT > 0 && (toastT -= dt) <= 0) $('toast').classList.remove('on');
+  // 카메라
+  camY = first ? P.y : camY + (P.y - camY) * Math.min(1, dt * 10); stepLift = 0; first = false;
+  tgt.set(P.x, camY + 1.35, P.z);
+  const dir = new T.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+  let d = dist; for (let s = .4; s < dist; s += .2) { const q = tgt.clone().addScaledVector(dir, s); if (solid(Math.floor(q.x), Math.floor(q.y), Math.floor(q.z)) && q.y >= 0) { d = Math.max(1.2, s - .35); break; } }
+  camPos.copy(tgt).addScaledVector(dir, d); camera.position.copy(camPos); camera.lookAt(tgt);
+  sun.position.set(P.x + 22, P.y + 40, P.z + 14); sun.target.position.set(P.x, P.y, P.z);
+  // 미니맵
+  const sc = mm.width / N; mg.drawImage(mmBase, 0, 0, mm.width, mm.height);
+  mg.fillStyle = '#ffd45a'; kernels.forEach(k => { if (!k.done) mg.fillRect(k.x * sc - 2, k.z * sc - 2, 4, 4); });
+  mg.save(); mg.translate(P.x * sc, P.z * sc); mg.rotate(-P.face); mg.fillStyle = '#C2255C'; mg.strokeStyle = '#fff'; mg.lineWidth = 2;
+  mg.beginPath(); mg.moveTo(0, 7); mg.lineTo(5, -5); mg.lineTo(-5, -5); mg.closePath(); mg.stroke(); mg.fill(); mg.restore();
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+$('load').remove();
+toast('냥치와 투네랜드 섬을 돌아다녀 보세요');
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
