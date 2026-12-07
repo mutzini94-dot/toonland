@@ -701,7 +701,12 @@ button.stat { font: inherit; color: inherit; cursor: pointer; }
 .fs-picks-t { flex: 1; height: 6px; border-radius: 3px; background: rgba(255,255,255,.18); overflow: hidden; }
 .fs-picks-t i { display: block; height: 100%; background: linear-gradient(90deg, #FFD43B, #FA5252); transform-origin: left; animation: fs-pick-time var(--pt, 3s) linear forwards; }
 @keyframes fs-pick-time { to { transform: scaleX(0); } }
-.fs-picks-b { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.fs-picks-b { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.fs-snap { position: absolute; z-index: 6; margin: -28px 0 0 -60px; width: 120px; text-align: center; font-size: 30px; font-weight: 900; color: #FFFFFF; text-shadow: 0 3px 0 #C92A2A, 0 0 14px rgba(0,0,0,.45); pointer-events: none; animation: fs-snap 1s cubic-bezier(.2,1.6,.4,1) forwards; }
+.fs-snap small { display: block; font-size: 13px; font-weight: 800; text-shadow: 0 2px 0 rgba(0,0,0,.5); }
+@keyframes fs-snap { 0% { transform: scale(.3) rotate(-12deg); opacity: 0; } 25% { transform: scale(1.15) rotate(4deg); opacity: 1; } 75% { opacity: 1; } 100% { transform: translateY(-24px) scale(1); opacity: 0; } }
+.fs-line-snap { animation: fs-line-snap .45s ease-out; }
+@keyframes fs-line-snap { 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } }
 .fs-pick { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 6px; border: 0; border-radius: 14px; background: linear-gradient(180deg, #FF8787, #E03131); box-shadow: 0 5px 0 #A61E1E; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 900; cursor: pointer; }
 .fs-pick small { font-size: 11px; font-weight: 700; opacity: .9; }
 .fs-pick kbd { font: inherit; font-size: 10px; opacity: .7; }
@@ -3272,7 +3277,7 @@ img, svg, video { max-width: 100%; }
   <div class="ad-page" data-page="fish" hidden>
   <div class="panel ad-block" id="fs-admin">
     <h2>냥 낚시터 관리 <span class="tag" id="fs-sum"></span></h2>
-    <p class="hub-note">어떤 물고기가 물지는 던지는 순간 <b>확률표</b>로 정해지고, 지급은 <b>물고기별 성공 보상</b>이에요. 입질 모양(톡톡·쑥·스르륵)에 맞는 챔질을 3초 안에 골라야 낚이고, 틀리거나 늦으면 아무것도 받지 못해서 실제 환원은 낮아져요. RTP는 <b>예산 기준 챔질 성공률</b>을 곱해 계산해요(기본 100% = 모두 성공해도 목표 이내). 운영 중 실제 성공률을 보고 이 값을 맞추세요. 크기(cm)는 기록·연출용이라 지급과 상관없어요.</p>
+    <p class="hub-note">어떤 물고기가 물지는 던지는 순간 <b>확률표</b>로 정해지고, 지급은 <b>물고기별 성공 보상</b>이에요. 입질 모양(톡톡·쑥)에 맞는 챔질을 3초 안에 골라야 낚이고, 틀리거나 늦으면 아무것도 받지 못해서 실제 환원은 낮아져요. RTP는 <b>예산 기준 챔질 성공률</b>을 곱해 계산해요(기본 100% = 모두 성공해도 목표 이내). 운영 중 실제 성공률을 보고 이 값을 맞추세요. 크기(cm)는 기록·연출용이라 지급과 상관없어요.</p>
     <div class="fields" id="fs-fields"></div>
     <div class="table-wrap"><table class="ad-table" id="fs-t"></table></div>
     <div class="ed-foot"><div class="pa-calc" id="fs-calc"></div></div>
@@ -3971,7 +3976,7 @@ img, svg, video { max-width: 100%; }
       pirate: ['칼을 꽂아 버티는 해적 통 룰렛', '통 구멍에 칼을 하나씩 꽂아요. 해적이 튀어나오지 않고 칼 5개를 모두 버티면 보물(성공 보상 강냉이)을 받아요.'],
       scratch: ['은박을 긁어 같은 그림 3개를 찾는 럭키 스크래치', '회차마다 정해진 장수만 발행하는 한정 복권이에요. 남은 복권과 상품 수량을 실시간으로 공개하고, 같은 그림 3개가 나오면 그 상품을 받아요.'],
       wheel: ['3겹 휠이 차례로 멈추는 럭키 룰렛', '안쪽 → 가운데 → 바깥 휠이 차례로 멈춰요. 위쪽 창에 같은 그림 3개가 모이면 그 그림의 배수만큼 강냉이를 받아요.'],
-      fish: ['입질을 읽고 챔질을 고르는 냥 낚시터', '낚싯대를 던지고 입질이 오면 찌 움직임(톡톡·쑥·스르륵)에 맞는 챔질을 골라요. 물고기마다 정해진 성공 보상을 받고, 처음 낚은 물고기는 도감에 올라가요.'],
+      fish: ['입질을 읽고 챔질을 고르는 냥 낚시터', '낚싯대를 던지고 입질이 오면 찌 움직임(톡톡·쑥)에 맞는 챔질을 골라요. 물고기마다 정해진 성공 보상을 받고, 처음 낚은 물고기는 도감에 올라가요.'],
       race: ['캐릭터 5마리가 달리는 냥냥 레이스', '응원할 캐릭터를 고르고 1등 또는 3위 안을 맞히면 보상 배수만큼 강냉이를 받아요. 우승 확률이 낮은 캐릭터일수록 성공 보상이 커요.'],
       gslot: ['직소 퍼즐 상품을 3단으로 맞추는 상품 슬롯', '상품 그림을 위·가운데·아래로 나눈 릴 3개가 차례로 멈춰요. 세 칸이 모두 같은 상품이면 그 상품을 받아요. 비싼 상품일수록 드물게 나와요.'],
       slot: ['머리·몸통·다리를 한 캐릭터로 맞추는 캐릭터 슬롯', '릴 3개가 머리부터 차례로 멈춰요. 세 부분이 모두 같은 캐릭터면 그 캐릭터의 배수만큼 강냉이를 받아요. 드문 캐릭터일수록 배수가 커요.'],
@@ -5917,12 +5922,11 @@ img, svg, video { max-width: 100%; }
   // 입질 읽기: 물고기 크기에 따라 입질 모양이 다르고, 맞는 챔질을 골라야 낚인다(실력 요소)
   const FS_BITES = {
     tok: { cue: '톡톡', move: '찌가 짧게 여러 번 흔들려요', pick: '살짝 채기', hint: '짧게 여러 번' },
-    ssuk: { cue: '쑥!', move: '찌가 한 번에 깊이 잠겨요', pick: '바로 챔질', hint: '한 번에 깊이' },
-    srr: { cue: '스르륵~', move: '찌가 옆으로 끌려가요', pick: '기다렸다 당기기', hint: '옆으로 끌림' }
+    ssuk: { cue: '쑥!', move: '찌가 한 번에 깊이 잠겨요', pick: '힘껏 당기기', hint: '한 번에 깊이' }
   };
-  const FS_BITE_ORDER = ['tok', 'ssuk', 'srr'];
+  const FS_BITE_ORDER = ['tok', 'ssuk'];
   const FS_PICK_MS = 3000;   // 챔질을 고르는 제한 시간
-  const fsBiteOf = f => f.id === 'can' || f.g === 'C' ? 'tok' : f.g === 'B' ? 'ssuk' : 'srr';
+  const fsBiteOf = f => f.id === 'can' || f.g === 'C' ? 'tok' : 'ssuk';   // 작은 것은 톡톡, 잉어부터는 쑥
   const FS_KEY = 'tooneland-fish-v1';
   const FS = { phase: 'idle', bait: 0, raf: 0, timers: [], bob: null, tip: null, combo: 0, school: false, schoolT: 0, rec: (() => { try { const v = JSON.parse(localStorage.getItem(FS_KEY) || 'null'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } })() };
   // 잡동사니(꽝) 종류: 결과는 똑같이 꽝이고 그림·한마디만 다르다
@@ -6134,10 +6138,9 @@ img, svg, video { max-width: 100%; }
           '<p>입장권(1회 ' + K + fmt(B[0].cost) + ')을 내고 낚싯대를 던지고, 입질이 오면 <b>찌 움직임을 읽고 맞는 챔질</b>을 골라야 물고기를 낚아요. 물고기마다 정해진 <b>성공 보상</b>만큼 강냉이를 받아요.</p>' +
           '<div class="cn-table-wrap"><table class="cn-table"><thead><tr><th>입질 모양</th><th>맞는 챔질</th><th>물고기</th></tr></thead><tbody>' +
             '<tr><td><b>톡톡</b> · 짧게 여러 번 흔들림</td><td>살짝 채기</td><td>잡동사니·피라미·붕어</td></tr>' +
-            '<tr><td><b>쑥!</b> · 한 번에 깊이 잠김</td><td>바로 챔질</td><td>잉어·메기</td></tr>' +
-            '<tr><td><b>스르륵~</b> · 옆으로 끌려감</td><td>기다렸다 당기기</td><td>연어·참치·황금 잉어</td></tr>' +
+            '<tr><td><b>쑥!</b> · 한 번에 깊이 잠김</td><td>힘껏 당기기</td><td>잉어·메기·연어·참치·황금 잉어</td></tr>' +
           '</tbody></table></div>' +
-          '<ul><li>찌가 살짝 까딱이는 건 가짜 입질이에요. 진짜 입질이 오면 챔질 버튼 3개가 나타나요.</li><li>입질 후 ' + (FS_PICK_MS / 1000) + '초 안에 골라야 해요. 틀리거나 늦으면 놓치고 참가비는 소멸돼요.</li><li>키보드는 1·2·3으로 고를 수 있어요.</li><li>어떤 물고기가 물지는 던지는 순간 아래 확률대로 정해지고, 크기는 기록용이에요.</li><li>챔질에 모두 성공할 때 평균 환원(RTP)은 ' + pct(fsRtp(m, 0) / fsHit(m)) + '예요.</li><li>처음 낚은 물고기는 도감에 올라가고, 최대 크기가 기록돼요.</li></ul>' +
+          '<ul><li>찌가 살짝 까딱이는 건 가짜 입질이에요. 진짜 입질이 오면 챔질 버튼 2개가 나타나요.</li><li>입질 후 ' + (FS_PICK_MS / 1000) + '초 안에 골라야 해요. 늦으면 바로 놓치고, 틀리면 끌어오다 마지막에 줄이 끊겨 놓쳐요. 놓치면 참가비는 소멸돼요.</li><li>키보드는 1·2로 고를 수 있어요.</li><li>어떤 물고기가 물지는 던지는 순간 아래 확률대로 정해지고, 크기는 기록용이에요.</li><li>챔질에 모두 성공할 때 평균 환원(RTP)은 ' + pct(fsRtp(m, 0) / fsHit(m)) + '예요.</li><li>처음 낚은 물고기는 도감에 올라가고, 최대 크기가 기록돼요.</li></ul>' +
           '<div class="cn-table-wrap"><table class="cn-table sl-paytable"><thead><tr><th>물고기</th><th>확률</th><th>성공 보상</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
         '</aside>' +
       '</div></section>';
@@ -6370,8 +6373,8 @@ img, svg, video { max-width: 100%; }
   // 챔질 선택: 입질 모양에 맞으면 릴 감기, 틀리면 놓침
   function fsPick(k) {
     if (FS.phase !== 'bite' || !FS_BITES[k]) return;
-    if (k === FS.bite) { FS.lastBiteMs = 0; fsHook(true); return; }
-    FS.wrongPick = k; fsMiss('wrong');
+    FS.fail = k !== FS.bite; FS.wrongPick = FS.fail ? k : null;
+    fsHook(true);   // 틀려도 일단 걸린 것처럼 끌어오다가, 마지막에 줄이 끊겨 놓친다
   }
   // 챔질 성공: 장력 게이지가 차오르며 릴을 감고, 찌(물고기)가 화면 쪽으로 끌려온다. 대어는 더 오래·더 세게 흔들린다
   function fsHook(ok) {
@@ -6398,11 +6401,34 @@ img, svg, video { max-width: 100%; }
       if (bar) { const v = heavy ? 55 + Math.sin(t * 18) * 35 + Math.random() * 8 : 35 + Math.sin(t * 14) * 20 + Math.random() * 6; bar.style.width = Math.min(100, Math.max(8, v)) + '%'; bar.classList.toggle('hot', v > 78); }
       if (now - lastR > (heavy ? 90 : 140)) { lastR = now; fsRipple(FS.bob.x, FS.bob.y, Math.random() < (heavy ? .7 : .35)); }
       if (now - lastC > 320) { lastC = now; SFX.crank(); if (heavy) fsVib(30); }
+      if (FS.fail && t >= .86) { fsSnap(); return; }
       if (t < 1) { FS.raf = requestAnimationFrame(reel); return; }
       if (st) st.classList.remove('reeling', 'heavy'); if (ten) ten.hidden = true;
       fsJump();
     };
     FS.raf = requestAnimationFrame(reel);
+  }
+  // 틀린 챔질: 거의 다 끌어왔을 때 줄이 툭 끊기고 물고기가 첨벙 도망간다
+  function fsSnap() {
+    const st = fsEl('fs-stage'), ten = fsEl('fs-tension'), bar = fsEl('fs-tbar');
+    if (bar) { bar.style.width = '100%'; bar.classList.add('hot'); }
+    const p = Object.assign({}, FS.bob || FS.home);
+    const sn = fsFx('툭!<small>줄이 끊어졌어요</small>', 'fs-snap', 1000); if (sn) { sn.style.left = p.x + 'px'; sn.style.top = (p.y - 40) + 'px'; }
+    fsRipple(p.x, p.y, true); fsRipple(p.x + 24, p.y + 4, true); SFX.splat(); fsVib([90, 40, 120]);
+    if (st) { st.classList.remove('reeling', 'heavy'); restart(st, 'fs-line-snap'); }
+    const view = fsEl('fs-view'); if (view) { view.style.transition = 'scale .4s ease-out'; view.style.scale = '1'; }
+    // 물고기 그림자가 반대쪽으로 빠르게 달아난다
+    const sh = fsEl('fs-shadow'), g = fsGeom(), t0 = performance.now(), dirR = p.x < g.W / 2;
+    if (sh) { sh.hidden = false; sh.className = 'fs-shadow' + (FS.cur.f.g === 'S' ? ' gold' : ''); }
+    FS.bob = null; fsDraw();
+    const flee = now => {
+      const u = Math.min(1, (now - t0) / 650);
+      if (sh) { const k = fsDepth(g, p.y) * 1.1; sh.style.transform = 'translate(' + (p.x - 40 + (dirR ? 1 : -1) * u * g.W * .7).toFixed(1) + 'px,' + (p.y + 10 + u * 30 - 12).toFixed(1) + 'px) scale(' + (dirR ? -k : k).toFixed(2) + ',' + k.toFixed(2) + ')'; sh.style.opacity = (.45 * (1 - u)).toFixed(2); }
+      if (u < 1) { FS.raf = requestAnimationFrame(flee); return; }
+      if (ten) ten.hidden = true;
+      fsMiss('wrong');
+    };
+    FS.raf = requestAnimationFrame(flee);
   }
   function fsMiss(why) {
     fsClear(); const al = fsEl('fs-alert'); if (al) { al.hidden = true; al.classList.remove('cue'); al.textContent = '!'; }
@@ -6410,7 +6436,7 @@ img, svg, video { max-width: 100%; }
     if (FS.combo >= 2) fsFx('콤보 ' + FS.combo + ' 끊김…', 'fs-combo-break', 1300);
     FS.combo = 0; fsComboShow(false);
     const BT = FS_BITES[FS.bite] || FS_BITES.tok;
-    fsMsg(why === 'wrong' ? '앗, 놓쳤어요! <b>' + BT.cue + '</b> 입질의 맞는 챔질 → <b>' + BT.pick + '</b>' : why === 'early' ? '너무 빨랐어요! 물고기가 놀라 도망갔어요' : '앗, 늦었어요! <b>' + BT.cue + '</b> 입질이었어요 · ' + (FS_PICK_MS / 1000) + '초 안에 골라야 해요');
+    fsMsg(why === 'wrong' ? '아깝다! 다 끌어왔는데 줄이 끊어졌어요… <b>' + BT.cue + '</b> 입질의 맞는 챔질 → <b>' + BT.pick + '</b>' : why === 'early' ? '너무 빨랐어요! 물고기가 놀라 도망갔어요' : '앗, 늦었어요! <b>' + BT.cue + '</b> 입질이었어요 · ' + (FS_PICK_MS / 1000) + '초 안에 골라야 해요');
     SFX.lose();
     if (FS.home) fsRipple(FS.home.x, FS.home.y);
     recordResult({ g: 'C', name: '냥 낚시터 놓침', kind: 'kernel', val: 0 }, FS.cur.m); saveMe();
@@ -6532,7 +6558,7 @@ img, svg, video { max-width: 100%; }
   $('floor').addEventListener('pointerdown', e => { const pk = state.tab === 'fish' && FS.phase === 'bite' && e.target.closest('[data-fs-pick]'); if (pk) { e.preventDefault(); fsPick(pk.dataset.fsPick); } });
   document.addEventListener('keydown', e => {
     if (state.tab !== 'fish' || e.repeat) return;
-    if (FS.phase === 'bite' && ['1', '2', '3'].includes(e.key)) { e.preventDefault(); fsPick(FS_BITE_ORDER[Number(e.key) - 1]); return; }
+    if (FS.phase === 'bite' && ['1', '2'].includes(e.key)) { e.preventDefault(); fsPick(FS_BITE_ORDER[Number(e.key) - 1]); return; }
     if (e.key !== ' ') return;
     if (e.target.closest && e.target.closest('input, textarea, select, button, [contenteditable]')) return;
     if (!$('app') || $('app').hidden || $('app').classList.contains('in-lounge')) return;
